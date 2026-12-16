@@ -317,7 +317,7 @@ document.addEventListener("pointermove", e => {
   const t = e.target.closest("[data-tip]");
   if (!t) { tip.style.display = "none"; return; }
   // One line per series, each with its colour swatch; the first line (the day) in bold.
-  const lines = t.dataset.tip.split("\n"), cols = (t.dataset.colors || "").split("|");
+  const lines = t.dataset.tip.split("\\n"), cols = (t.dataset.colors || "").split("|");
   tip.replaceChildren(...lines.map((text, i) => {
     const row = document.createElement("div");
     if (lines.length > 1 && i === 0) row.style.fontWeight = "600";
