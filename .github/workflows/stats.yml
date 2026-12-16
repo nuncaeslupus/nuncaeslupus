@@ -1,0 +1,47 @@
+name: stats
+
+# Usage statistics for every repo in scoreboard/repos.json, published at <pages>/stats/ by
+# stats/build.py. Repository traffic needs STATS_TRAFFIC_TOKEN: a fine-grained token with
+# Administration: read on those repos (GITHUB_TOKEN cannot read traffic); without it the traffic
+# cards are skipped. GitHub keeps traffic for 14 days only and delays scheduled runs by hours,
+# so this runs every 6 hours; a rerun the same day only replaces that day's row.
+on:
+  schedule:
+    - cron: "41 */6 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: gh-pages
+
+permissions: {}
+
+jobs:
+  stats:
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Check out gh-pages (created on the first run)
+        run: |
+          if git fetch --depth 1 origin gh-pages; then
+            git worktree add pages FETCH_HEAD
+            git -C pages switch -c gh-pages
+          else
+            git worktree add --orphan -b gh-pages pages
+          fi
+      - name: Build
+        env:
+          TRAFFIC_TOKEN: ${{ secrets.STATS_TRAFFIC_TOKEN }}
+        run: python3 stats/build.py pages/stats
+      - name: Publish
+        working-directory: pages
+        run: |
+          touch .nojekyll
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .nojekyll stats
+          git diff --cached --quiet || { git commit -m "stats: $(date +%F)" && git push origin gh-pages; }

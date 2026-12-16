@@ -4,6 +4,8 @@ I build tools that make LLM agents do careful, measurable work, and the small ut
 
 #### Scoreboard
 
+Usage of every repo (visitors, downloads, store users), updated daily: **[stats page](https://nuncaeslupus.github.io/nuncaeslupus/stats/)**.
+
 <!-- scoreboard:start -->
 
 **11,460 test functions across 10 public repos.** Every repo runs CI and CodeQL on each push and is scored by the OpenSSF. The badges below are rendered live by those third parties, not by me.
