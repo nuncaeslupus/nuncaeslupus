@@ -2,65 +2,111 @@
 
 I build tools that make LLM agents do careful, measurable work, and the small utilities I need along the way.
 
-#### Scoreboard
-
-Usage of every repo (visitors, downloads, store users), updated daily: **[stats page](https://nuncaeslupus.github.io/nuncaeslupus/stats/)**.
-
 <!-- scoreboard:start -->
 
-**11,460 test functions across 10 public repos.** Every repo runs CI and CodeQL on each push and is scored by the OpenSSF. The badges below are rendered live by those third parties, not by me.
+<p><b>10 public projects · 12,091 tests · CI and CodeQL on every push · all 10 at OpenSSF Best Practices “passing”</b><br>
+<sub>Badges are rendered live by GitHub, OpenSSF, PyPI and shields.io, not by me. Usage over time: <a href="https://nuncaeslupus.github.io/nuncaeslupus/stats/">stats page</a>.</sub></p>
 
-| Project | What it does | Tests | Mutation score | CI | Scorecard | Best Practices | Users | Demo |
-|---|---|--:|--:|---|---|---|---|---|
-| [**integral-job-search**](https://github.com/nuncaeslupus/integral-job-search) | Candidate-centred job search run as a conversation in Claude Code | 4,607 |  | [![CI](https://github.com/nuncaeslupus/integral-job-search/actions/workflows/ci.yml/badge.svg)](https://github.com/nuncaeslupus/integral-job-search/actions/workflows/ci.yml) | [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/nuncaeslupus/integral-job-search/badge)](https://scorecard.dev/viewer/?uri=github.com/nuncaeslupus/integral-job-search) | [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18042/badge)](https://www.bestpractices.dev/projects/18042) | [![Stars](https://img.shields.io/github/stars/nuncaeslupus/integral-job-search?label=stars)](https://github.com/nuncaeslupus/integral-job-search/stargazers) |  |
-| [**claude-arsenal**](https://github.com/nuncaeslupus/claude-arsenal) | Claude Code plugins: specs first, failing tests first, gated task queue | 338 |  | [![CI](https://github.com/nuncaeslupus/claude-arsenal/actions/workflows/ci.yml/badge.svg)](https://github.com/nuncaeslupus/claude-arsenal/actions/workflows/ci.yml) | [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/nuncaeslupus/claude-arsenal/badge)](https://scorecard.dev/viewer/?uri=github.com/nuncaeslupus/claude-arsenal) | [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18048/badge)](https://www.bestpractices.dev/projects/18048) | [![Stars](https://img.shields.io/github/stars/nuncaeslupus/claude-arsenal?label=stars)](https://github.com/nuncaeslupus/claude-arsenal/stargazers) |  |
-| [**drawspec**](https://github.com/nuncaeslupus/drawspec) | JSON spec with no coordinates to clean SVG diagrams, so an LLM can draw | 2,695 |  | [![CI](https://github.com/nuncaeslupus/drawspec/actions/workflows/ci.yml/badge.svg)](https://github.com/nuncaeslupus/drawspec/actions/workflows/ci.yml) | [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/nuncaeslupus/drawspec/badge)](https://scorecard.dev/viewer/?uri=github.com/nuncaeslupus/drawspec) | [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18043/badge)](https://www.bestpractices.dev/projects/18043) | [![PyPI downloads](https://img.shields.io/pypi/dm/drawspec?label=PyPI)](https://pypi.org/project/drawspec/) [![Stars](https://img.shields.io/github/stars/nuncaeslupus/drawspec?label=stars)](https://github.com/nuncaeslupus/drawspec/stargazers) | [try it](https://nuncaeslupus.github.io/drawspec/docs/playground/) |
-| [**doc-control**](https://github.com/nuncaeslupus/doc-control) | Lets AI agents edit Word files; every change is a tracked change | 1,332 |  | [![CI](https://github.com/nuncaeslupus/doc-control/actions/workflows/ci.yml/badge.svg)](https://github.com/nuncaeslupus/doc-control/actions/workflows/ci.yml) | [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/nuncaeslupus/doc-control/badge)](https://scorecard.dev/viewer/?uri=github.com/nuncaeslupus/doc-control) | [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18049/badge)](https://www.bestpractices.dev/projects/18049) | [![PyPI downloads](https://img.shields.io/pypi/dm/doc-control?label=PyPI)](https://pypi.org/project/doc-control/) [![Stars](https://img.shields.io/github/stars/nuncaeslupus/doc-control?label=stars)](https://github.com/nuncaeslupus/doc-control/stargazers) |  |
-| [**ai-chat-exporter**](https://github.com/nuncaeslupus/ai-chat-exporter) | Browser extension: export ChatGPT, Claude and Gemini chats to PDF, MD, DOCX | 1,228 |  | [![CI](https://github.com/nuncaeslupus/ai-chat-exporter/actions/workflows/ci.yml/badge.svg)](https://github.com/nuncaeslupus/ai-chat-exporter/actions/workflows/ci.yml) | [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/nuncaeslupus/ai-chat-exporter/badge)](https://scorecard.dev/viewer/?uri=github.com/nuncaeslupus/ai-chat-exporter) | [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18046/badge)](https://www.bestpractices.dev/projects/18046) | [![Chrome users](https://img.shields.io/chrome-web-store/users/jnllafelflonllnhccgofcakopbpjahf?label=Chrome)](https://chromewebstore.google.com/detail/jnllafelflonllnhccgofcakopbpjahf) [![Firefox users](https://img.shields.io/amo/users/ai-chat-exporter-and-printer?label=Firefox)](https://addons.mozilla.org/firefox/addon/ai-chat-exporter-and-printer/) [![Stars](https://img.shields.io/github/stars/nuncaeslupus/ai-chat-exporter?label=stars)](https://github.com/nuncaeslupus/ai-chat-exporter/stargazers) | [try it](https://chromewebstore.google.com/detail/ai-chat-exporter/jnllafelflonllnhccgofcakopbpjahf) |
-| [**nacho-viewer**](https://github.com/nuncaeslupus/nacho-viewer) | Desktop Markdown viewer for Linux, Windows and macOS (Tauri) | 220 |  | [![CI](https://github.com/nuncaeslupus/nacho-viewer/actions/workflows/ci.yml/badge.svg)](https://github.com/nuncaeslupus/nacho-viewer/actions/workflows/ci.yml) | [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/nuncaeslupus/nacho-viewer/badge)](https://scorecard.dev/viewer/?uri=github.com/nuncaeslupus/nacho-viewer) | [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18047/badge)](https://www.bestpractices.dev/projects/18047) | [![Stars](https://img.shields.io/github/stars/nuncaeslupus/nacho-viewer?label=stars)](https://github.com/nuncaeslupus/nacho-viewer/stargazers) | [try it](https://nuncaeslupus.github.io/nacho-viewer/) |
-| [**research-buddy**](https://github.com/nuncaeslupus/research-buddy) | Versioned Markdown research documents built into a single-file HTML site | 409 |  | [![CI](https://github.com/nuncaeslupus/research-buddy/actions/workflows/ci.yml/badge.svg)](https://github.com/nuncaeslupus/research-buddy/actions/workflows/ci.yml) | [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/nuncaeslupus/research-buddy/badge)](https://scorecard.dev/viewer/?uri=github.com/nuncaeslupus/research-buddy) | [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18045/badge)](https://www.bestpractices.dev/projects/18045) | [![PyPI downloads](https://img.shields.io/pypi/dm/research-buddy?label=PyPI)](https://pypi.org/project/research-buddy/) [![Stars](https://img.shields.io/github/stars/nuncaeslupus/research-buddy?label=stars)](https://github.com/nuncaeslupus/research-buddy/stargazers) |  |
-| [**literary-critic**](https://github.com/nuncaeslupus/literary-critic) | An LLM reads a whole novel manuscript and advises like a professional editor | 496 |  | [![CI](https://github.com/nuncaeslupus/literary-critic/actions/workflows/ci.yml/badge.svg)](https://github.com/nuncaeslupus/literary-critic/actions/workflows/ci.yml) | [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/nuncaeslupus/literary-critic/badge)](https://scorecard.dev/viewer/?uri=github.com/nuncaeslupus/literary-critic) | [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18050/badge)](https://www.bestpractices.dev/projects/18050) | [![Stars](https://img.shields.io/github/stars/nuncaeslupus/literary-critic?label=stars)](https://github.com/nuncaeslupus/literary-critic/stargazers) |  |
-| [**image-to-svg**](https://github.com/nuncaeslupus/image-to-svg) | Raster-to-SVG converter in the browser; nothing is uploaded | 90 |  | [![CI](https://github.com/nuncaeslupus/image-to-svg/actions/workflows/ci.yml/badge.svg)](https://github.com/nuncaeslupus/image-to-svg/actions/workflows/ci.yml) | [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/nuncaeslupus/image-to-svg/badge)](https://scorecard.dev/viewer/?uri=github.com/nuncaeslupus/image-to-svg) | [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18051/badge)](https://www.bestpractices.dev/projects/18051) | [![Stars](https://img.shields.io/github/stars/nuncaeslupus/image-to-svg?label=stars)](https://github.com/nuncaeslupus/image-to-svg/stargazers) | [try it](https://nuncaeslupus.github.io/image-to-svg/) |
-| [**comparador-luz-gas**](https://github.com/nuncaeslupus/comparador-luz-gas) | MCP server for Spain's CNMC energy-offer comparator | 45 |  | [![CI](https://github.com/nuncaeslupus/comparador-luz-gas/actions/workflows/ci.yml/badge.svg)](https://github.com/nuncaeslupus/comparador-luz-gas/actions/workflows/ci.yml) | [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/nuncaeslupus/comparador-luz-gas/badge)](https://scorecard.dev/viewer/?uri=github.com/nuncaeslupus/comparador-luz-gas) | [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18052/badge)](https://www.bestpractices.dev/projects/18052) | [![PyPI downloads](https://img.shields.io/pypi/dm/comparador-luz-gas?label=PyPI)](https://pypi.org/project/comparador-luz-gas/) [![Stars](https://img.shields.io/github/stars/nuncaeslupus/comparador-luz-gas?label=stars)](https://github.com/nuncaeslupus/comparador-luz-gas/stargazers) |  |
+<table>
+<tr>
+<td width="50%" valign="top">
+<h3><a href="https://github.com/nuncaeslupus/integral-job-search"><img src="icons/integral-job-search.svg" width="40" height="40" align="absmiddle" alt=""></a>&nbsp; <a href="https://github.com/nuncaeslupus/integral-job-search">integral-job-search</a></h3>
+<sub>CLAUDE CODE SKILL</sub>
+<p>Candidate-centred job search run as a conversation in Claude Code</p>
+<p><a href="https://github.com/nuncaeslupus/integral-job-search/stargazers"><img src="https://img.shields.io/github/stars/nuncaeslupus/integral-job-search?label=stars" alt="Stars"></a></p>
+<p><a href="https://github.com/nuncaeslupus/integral-job-search/actions/workflows/ci.yml"><img src="https://github.com/nuncaeslupus/integral-job-search/actions/workflows/ci.yml/badge.svg" alt="CI"></a> <a href="https://scorecard.dev/viewer/?uri=github.com/nuncaeslupus/integral-job-search"><img src="https://api.scorecard.dev/projects/github.com/nuncaeslupus/integral-job-search/badge" alt="OpenSSF Scorecard"></a> <a href="https://github.com/nuncaeslupus/integral-job-search/actions/workflows/mutation.yml"><img src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/nuncaeslupus/integral-job-search/badges/mutation.json" alt="Mutation score"></a> <sub><b>4,703</b> tests</sub></p>
+<p><b><a href="https://github.com/nuncaeslupus/integral-job-search">Code</a> · <a href="https://github.com/nuncaeslupus/integral-job-search#readme">Watch the demo</a></b></p>
+</td>
+<td width="50%" valign="top">
+<h3><a href="https://github.com/nuncaeslupus/claude-arsenal"><img src="icons/claude-arsenal.svg" width="40" height="40" align="absmiddle" alt=""></a>&nbsp; <a href="https://github.com/nuncaeslupus/claude-arsenal">claude-arsenal</a></h3>
+<sub>CLAUDE CODE PLUGINS</sub>
+<p>Claude Code plugins: specs first, failing tests first, gated task queue</p>
+<p><a href="https://github.com/nuncaeslupus/claude-arsenal/stargazers"><img src="https://img.shields.io/github/stars/nuncaeslupus/claude-arsenal?label=stars" alt="Stars"></a></p>
+<p><a href="https://github.com/nuncaeslupus/claude-arsenal/actions/workflows/ci.yml"><img src="https://github.com/nuncaeslupus/claude-arsenal/actions/workflows/ci.yml/badge.svg" alt="CI"></a> <a href="https://scorecard.dev/viewer/?uri=github.com/nuncaeslupus/claude-arsenal"><img src="https://api.scorecard.dev/projects/github.com/nuncaeslupus/claude-arsenal/badge" alt="OpenSSF Scorecard"></a> <sub><b>338</b> tests</sub></p>
+<p><b><a href="https://github.com/nuncaeslupus/claude-arsenal">Code</a> · <a href="https://github.com/nuncaeslupus/claude-arsenal#readme">Watch the demo</a></b></p>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<h3><a href="https://github.com/nuncaeslupus/drawspec"><img src="icons/drawspec.svg" width="40" height="40" align="absmiddle" alt=""></a>&nbsp; <a href="https://github.com/nuncaeslupus/drawspec">drawspec</a></h3>
+<sub>MCP SERVER · PYTHON LIBRARY</sub>
+<p>JSON spec with no coordinates to clean SVG diagrams, so an LLM can draw</p>
+<p><a href="https://pypi.org/project/drawspec/"><img src="https://img.shields.io/pypi/dm/drawspec?label=PyPI" alt="PyPI downloads"></a> <a href="https://github.com/nuncaeslupus/drawspec/stargazers"><img src="https://img.shields.io/github/stars/nuncaeslupus/drawspec?label=stars" alt="Stars"></a></p>
+<p><a href="https://github.com/nuncaeslupus/drawspec/actions/workflows/ci.yml"><img src="https://github.com/nuncaeslupus/drawspec/actions/workflows/ci.yml/badge.svg" alt="CI"></a> <a href="https://scorecard.dev/viewer/?uri=github.com/nuncaeslupus/drawspec"><img src="https://api.scorecard.dev/projects/github.com/nuncaeslupus/drawspec/badge" alt="OpenSSF Scorecard"></a> <a href="https://github.com/nuncaeslupus/drawspec/actions/workflows/mutation.yml"><img src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/nuncaeslupus/drawspec/badges/mutation.json" alt="Mutation score"></a> <sub><b>2,695</b> tests</sub></p>
+<p><b><a href="https://github.com/nuncaeslupus/drawspec">Code</a> · <a href="https://nuncaeslupus.github.io/drawspec/docs/playground/">Try it</a> · <a href="https://github.com/nuncaeslupus/drawspec#readme">Watch the demo</a></b></p>
+</td>
+<td width="50%" valign="top">
+<h3><a href="https://github.com/nuncaeslupus/doc-control"><img src="icons/doc-control.svg" width="40" height="40" align="absmiddle" alt=""></a>&nbsp; <a href="https://github.com/nuncaeslupus/doc-control">doc-control</a></h3>
+<sub>MCP SERVER · PYTHON LIBRARY</sub>
+<p>Lets AI agents edit Word files; every change is a tracked change</p>
+<p><a href="https://pypi.org/project/doc-control/"><img src="https://img.shields.io/pypi/dm/doc-control?label=PyPI" alt="PyPI downloads"></a> <a href="https://github.com/nuncaeslupus/doc-control/stargazers"><img src="https://img.shields.io/github/stars/nuncaeslupus/doc-control?label=stars" alt="Stars"></a></p>
+<p><a href="https://github.com/nuncaeslupus/doc-control/actions/workflows/ci.yml"><img src="https://github.com/nuncaeslupus/doc-control/actions/workflows/ci.yml/badge.svg" alt="CI"></a> <a href="https://scorecard.dev/viewer/?uri=github.com/nuncaeslupus/doc-control"><img src="https://api.scorecard.dev/projects/github.com/nuncaeslupus/doc-control/badge" alt="OpenSSF Scorecard"></a> <sub><b>1,332</b> tests</sub></p>
+<p><b><a href="https://github.com/nuncaeslupus/doc-control">Code</a> · <a href="https://github.com/nuncaeslupus/doc-control#readme">Watch the demo</a></b></p>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<h3><a href="https://github.com/nuncaeslupus/ai-chat-exporter"><img src="icons/ai-chat-exporter.png" width="40" height="40" align="absmiddle" alt=""></a>&nbsp; <a href="https://github.com/nuncaeslupus/ai-chat-exporter">ai-chat-exporter</a></h3>
+<sub>CHROME & FIREFOX EXTENSION</sub>
+<p>Browser extension: export ChatGPT, Claude and Gemini chats to PDF, MD, DOCX</p>
+<p><a href="https://chromewebstore.google.com/detail/jnllafelflonllnhccgofcakopbpjahf"><img src="https://img.shields.io/badge/Chrome-352%20users-4285F4?logo=googlechrome" alt="Chrome: 352 users"></a> <a href="https://addons.mozilla.org/firefox/addon/ai-chat-exporter-and-printer/"><img src="https://img.shields.io/badge/Firefox-128%20users-FF7139?logo=firefoxbrowser" alt="Firefox: 128 users"></a> <a href="https://github.com/nuncaeslupus/ai-chat-exporter/stargazers"><img src="https://img.shields.io/github/stars/nuncaeslupus/ai-chat-exporter?label=stars" alt="Stars"></a></p>
+<p><a href="https://github.com/nuncaeslupus/ai-chat-exporter/actions/workflows/ci.yml"><img src="https://github.com/nuncaeslupus/ai-chat-exporter/actions/workflows/ci.yml/badge.svg" alt="CI"></a> <a href="https://scorecard.dev/viewer/?uri=github.com/nuncaeslupus/ai-chat-exporter"><img src="https://api.scorecard.dev/projects/github.com/nuncaeslupus/ai-chat-exporter/badge" alt="OpenSSF Scorecard"></a> <sub><b>1,232</b> tests</sub></p>
+<p><b><a href="https://github.com/nuncaeslupus/ai-chat-exporter">Code</a> · <a href="https://chromewebstore.google.com/detail/ai-chat-exporter/jnllafelflonllnhccgofcakopbpjahf">Try it</a> · <a href="https://github.com/nuncaeslupus/ai-chat-exporter#readme">Watch the demo</a></b></p>
+</td>
+<td width="50%" valign="top">
+<h3><a href="https://github.com/nuncaeslupus/nacho-viewer"><img src="icons/nacho-viewer.svg" width="40" height="40" align="absmiddle" alt=""></a>&nbsp; <a href="https://github.com/nuncaeslupus/nacho-viewer">nacho-viewer</a></h3>
+<sub>DESKTOP APP</sub>
+<p>Desktop Markdown viewer for Linux, Windows and macOS (Tauri)</p>
+<p><a href="https://github.com/nuncaeslupus/nacho-viewer/stargazers"><img src="https://img.shields.io/github/stars/nuncaeslupus/nacho-viewer?label=stars" alt="Stars"></a></p>
+<p><a href="https://github.com/nuncaeslupus/nacho-viewer/actions/workflows/ci.yml"><img src="https://github.com/nuncaeslupus/nacho-viewer/actions/workflows/ci.yml/badge.svg" alt="CI"></a> <a href="https://scorecard.dev/viewer/?uri=github.com/nuncaeslupus/nacho-viewer"><img src="https://api.scorecard.dev/projects/github.com/nuncaeslupus/nacho-viewer/badge" alt="OpenSSF Scorecard"></a> <sub><b>220</b> tests</sub></p>
+<p><b><a href="https://github.com/nuncaeslupus/nacho-viewer">Code</a> · <a href="https://nuncaeslupus.github.io/nacho-viewer/">Try it</a> · <a href="https://github.com/nuncaeslupus/nacho-viewer#readme">Watch the demo</a></b></p>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<h3><a href="https://github.com/nuncaeslupus/research-buddy"><img src="icons/research-buddy.png" width="40" height="40" align="absmiddle" alt=""></a>&nbsp; <a href="https://github.com/nuncaeslupus/research-buddy">research-buddy</a></h3>
+<sub>PYTHON CLI</sub>
+<p>Versioned Markdown research documents built into a single-file HTML site</p>
+<p><a href="https://pypi.org/project/research-buddy/"><img src="https://img.shields.io/pypi/dm/research-buddy?label=PyPI" alt="PyPI downloads"></a> <a href="https://github.com/nuncaeslupus/research-buddy/stargazers"><img src="https://img.shields.io/github/stars/nuncaeslupus/research-buddy?label=stars" alt="Stars"></a></p>
+<p><a href="https://github.com/nuncaeslupus/research-buddy/actions/workflows/ci.yml"><img src="https://github.com/nuncaeslupus/research-buddy/actions/workflows/ci.yml/badge.svg" alt="CI"></a> <a href="https://scorecard.dev/viewer/?uri=github.com/nuncaeslupus/research-buddy"><img src="https://api.scorecard.dev/projects/github.com/nuncaeslupus/research-buddy/badge" alt="OpenSSF Scorecard"></a> <a href="https://github.com/nuncaeslupus/research-buddy/actions/workflows/mutation.yml"><img src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/nuncaeslupus/research-buddy/badges/mutation.json" alt="Mutation score"></a> <sub><b>940</b> tests</sub></p>
+<p><b><a href="https://github.com/nuncaeslupus/research-buddy">Code</a> · <a href="https://github.com/nuncaeslupus/research-buddy#readme">Watch the demo</a></b></p>
+</td>
+<td width="50%" valign="top">
+<h3><a href="https://github.com/nuncaeslupus/literary-critic"><img src="icons/literary-critic.svg" width="40" height="40" align="absmiddle" alt=""></a>&nbsp; <a href="https://github.com/nuncaeslupus/literary-critic">literary-critic</a></h3>
+<sub>CLAUDE CODE SKILL</sub>
+<p>An LLM reads a whole novel manuscript and advises like a professional editor</p>
+<p><a href="https://github.com/nuncaeslupus/literary-critic/stargazers"><img src="https://img.shields.io/github/stars/nuncaeslupus/literary-critic?label=stars" alt="Stars"></a></p>
+<p><a href="https://github.com/nuncaeslupus/literary-critic/actions/workflows/ci.yml"><img src="https://github.com/nuncaeslupus/literary-critic/actions/workflows/ci.yml/badge.svg" alt="CI"></a> <a href="https://scorecard.dev/viewer/?uri=github.com/nuncaeslupus/literary-critic"><img src="https://api.scorecard.dev/projects/github.com/nuncaeslupus/literary-critic/badge" alt="OpenSSF Scorecard"></a> <sub><b>496</b> tests</sub></p>
+<p><b><a href="https://github.com/nuncaeslupus/literary-critic">Code</a> · <a href="https://github.com/nuncaeslupus/literary-critic#readme">Watch the demo</a></b></p>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<h3><a href="https://github.com/nuncaeslupus/image-to-svg"><img src="icons/image-to-svg.svg" width="40" height="40" align="absmiddle" alt=""></a>&nbsp; <a href="https://github.com/nuncaeslupus/image-to-svg">image-to-svg</a></h3>
+<sub>WEB APP</sub>
+<p>Raster-to-SVG converter in the browser; nothing is uploaded</p>
+<p><a href="https://github.com/nuncaeslupus/image-to-svg/stargazers"><img src="https://img.shields.io/github/stars/nuncaeslupus/image-to-svg?label=stars" alt="Stars"></a></p>
+<p><a href="https://github.com/nuncaeslupus/image-to-svg/actions/workflows/ci.yml"><img src="https://github.com/nuncaeslupus/image-to-svg/actions/workflows/ci.yml/badge.svg" alt="CI"></a> <a href="https://scorecard.dev/viewer/?uri=github.com/nuncaeslupus/image-to-svg"><img src="https://api.scorecard.dev/projects/github.com/nuncaeslupus/image-to-svg/badge" alt="OpenSSF Scorecard"></a> <sub><b>90</b> tests</sub></p>
+<p><b><a href="https://github.com/nuncaeslupus/image-to-svg">Code</a> · <a href="https://nuncaeslupus.github.io/image-to-svg/">Try it</a> · <a href="https://github.com/nuncaeslupus/image-to-svg#readme">Watch the demo</a></b></p>
+</td>
+<td width="50%" valign="top">
+<h3><a href="https://github.com/nuncaeslupus/comparador-luz-gas"><img src="icons/comparador-luz-gas.svg" width="40" height="40" align="absmiddle" alt=""></a>&nbsp; <a href="https://github.com/nuncaeslupus/comparador-luz-gas">comparador-luz-gas</a></h3>
+<sub>MCP SERVER</sub>
+<p>MCP server for Spain's CNMC energy-offer comparator</p>
+<p><a href="https://pypi.org/project/comparador-luz-gas/"><img src="https://img.shields.io/pypi/dm/comparador-luz-gas?label=PyPI" alt="PyPI downloads"></a> <a href="https://github.com/nuncaeslupus/comparador-luz-gas/stargazers"><img src="https://img.shields.io/github/stars/nuncaeslupus/comparador-luz-gas?label=stars" alt="Stars"></a></p>
+<p><a href="https://github.com/nuncaeslupus/comparador-luz-gas/actions/workflows/ci.yml"><img src="https://github.com/nuncaeslupus/comparador-luz-gas/actions/workflows/ci.yml/badge.svg" alt="CI"></a> <a href="https://scorecard.dev/viewer/?uri=github.com/nuncaeslupus/comparador-luz-gas"><img src="https://api.scorecard.dev/projects/github.com/nuncaeslupus/comparador-luz-gas/badge" alt="OpenSSF Scorecard"></a> <sub><b>45</b> tests</sub></p>
+<p><b><a href="https://github.com/nuncaeslupus/comparador-luz-gas">Code</a> · <a href="https://github.com/nuncaeslupus/comparador-luz-gas#readme">Watch the demo</a></b></p>
+</td>
+</tr>
+</table>
 
-<sub>Tests = test functions in the repo (parametrized cases count once), recounted weekly by [scoreboard/build.py](scoreboard/build.py). Mutation score = share of injected bugs the tests catch, from the `mutation` field in [scoreboard/repos.json](scoreboard/repos.json); blank until measured.</sub>
+<sub>Tests = test functions in the repo (parametrized cases count once), recounted weekly by <a href="scoreboard/build.py">scoreboard/build.py</a>; browser-store users come from the stats page. Mutation score = share of injected bugs the tests catch.</sub>
 
 <!-- scoreboard:end -->
 
-**MCP** = ships an MCP server. **Skill** = ships a Claude Code skill or plugin.
+#### Also on GitHub
 
-#### Claude Code workflow
+Small browser utilities, nothing uploaded: [farma-kit](https://github.com/nuncaeslupus/farma-kit) (Spanish pharmacy coupon sheets) · [numerador-facturas](https://github.com/nuncaeslupus/numerador-facturas) (numbers PDF invoices) · [pdf-password-breaker](https://github.com/nuncaeslupus/pdf-password-breaker) (recovers your own PDF's password) · [html-cleaner](https://github.com/nuncaeslupus/html-cleaner) (declutters pages).
+Libraries: [integral-connectors](https://github.com/nuncaeslupus/integral-connectors) (job-board connectors for integral-job-search) · [model-generator](https://github.com/nuncaeslupus/model-generator) (JSON spec to FastAPI backend) · [completescraper](https://github.com/nuncaeslupus/completescraper) (web scraping for Python).
 
-| Project | What it is | Agent interface |
-|---|---|---|
-| [**claude-arsenal**](https://github.com/nuncaeslupus/claude-arsenal) | Claude Code plugin marketplace: specs before code, failing tests first, acceptance gates with numbers, a gated task queue. | Skill |
-| [**integral-job-search**](https://github.com/nuncaeslupus/integral-job-search) | Candidate-centred job search run as a conversation in Claude Code. One dimension model from what you need to the interview. | Skill |
-| [**integral-connectors**](https://github.com/nuncaeslupus/integral-connectors) | Job-board connectors for integral-job-search: four data files per board, no code. | |
-| [**literary-critic**](https://github.com/nuncaeslupus/literary-critic) | Lets an LLM index, analyse and advise on a whole novel manuscript like a professional editor, across drafts. | Skill |
-
-#### Tools for AI agents
-
-| Project | What it is | Agent interface |
-|---|---|---|
-| [**drawspec**](https://github.com/nuncaeslupus/drawspec) | Declarative diagram spec to clean, themeable SVG. JSON with no coordinates, so an LLM can write it. | MCP, Skill |
-| [**doc-control**](https://github.com/nuncaeslupus/doc-control) | Deterministic tool for AI agents to edit Word documents. Every change is a tracked change the writer can reject. | MCP |
-| [**research-buddy**](https://github.com/nuncaeslupus/research-buddy) | Structured AI research collaborator: versioned Markdown research documents built into a single-file HTML site. | |
-| [**comparador-luz-gas**](https://github.com/nuncaeslupus/comparador-luz-gas) | Queries the CNMC energy-offer comparator (Spain) and returns JSON ready for an LLM. | MCP |
-
-#### Apps and utilities
-
-| Project | What it is |
-|---|---|
-| [**nacho-viewer**](https://github.com/nuncaeslupus/nacho-viewer) | Free desktop Markdown viewer for Linux, Windows and macOS: `.md` files read like a well-typeset document. A viewer, not an editor. |
-| [**ai-chat-exporter**](https://github.com/nuncaeslupus/ai-chat-exporter) | Browser extension that exports ChatGPT, Claude and Gemini conversations to PDF, Markdown, DOCX and more. |
-| [**farma-kit**](https://github.com/nuncaeslupus/farma-kit) | Fills in the header of Spanish pharmacy prescription coupon sheets, in the browser. |
-| [**image-to-svg**](https://github.com/nuncaeslupus/image-to-svg) | Raster-to-SVG converter that runs in the browser. Nothing is uploaded. |
-| [**numerador-facturas**](https://github.com/nuncaeslupus/numerador-facturas) | Numbers PDF invoices in batch, in the browser. Nothing is uploaded. |
-| [**pdf-password-breaker**](https://github.com/nuncaeslupus/pdf-password-breaker) | Recovers the password of your own PDF by trying candidates you define, in the browser. |
-| [**html-cleaner**](https://github.com/nuncaeslupus/html-cleaner) | Bookmarklet that removes clutter from a page using per-site rules. |
-| [**model-generator**](https://github.com/nuncaeslupus/model-generator) | One-shot generator: JSON spec to FastAPI backend with models, routes, migrations and tests. |
-| [**completescraper**](https://github.com/nuncaeslupus/completescraper) | A complete and easy to use web scraping library for Python. |
-
-In the works: [**libreto**](https://github.com/nuncaeslupus/libreto), a writing tool for interactive stories (scripts, puzzles, branching narratives) designed to work with an AI assistant.
-
-Most of these are built with claude-arsenal's spec-driven workflow and gated task queue.
+In the works: [**libreto**](https://github.com/nuncaeslupus/libreto), a writing tool for interactive stories designed to work with an AI assistant. Most of these are built with [claude-arsenal](https://github.com/nuncaeslupus/claude-arsenal)'s spec-driven workflow.

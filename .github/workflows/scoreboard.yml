@@ -19,12 +19,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
-      contents: write
+      contents: write # push the scoreboard-refresh branch
+      pull-requests: write # open its PR (main is protected, so no direct push)
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Rebuild scoreboard
         run: python3 scoreboard/build.py
-      - name: Commit if changed
+      - name: Open a refresh PR if changed
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           if git diff --quiet README.md; then
             echo "No change."
@@ -32,5 +35,10 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c scoreboard-refresh
           git commit -m "chore: refresh scoreboard" README.md
-          git push
+          git push --force origin scoreboard-refresh
+          if [ -z "$(gh pr list --head scoreboard-refresh --state open --json number --jq '.[].number')" ]; then
+            gh pr create --head scoreboard-refresh --base main --title "chore: refresh scoreboard" \
+              --body "Weekly test counts and browser-store users, from scoreboard/build.py."
+          fi
