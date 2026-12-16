@@ -11,8 +11,10 @@ on:
     branches: [main]
     paths: ["scoreboard/**"]
 
+# Own group so it never cancels a pending stats.yml run; the push below retries if stats
+# updated gh-pages in between (the two write different folders, so rebases are clean).
 concurrency:
-  group: gh-pages
+  group: scoreboard
 
 permissions: {}
 
@@ -41,4 +43,11 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add .nojekyll scoreboard
-          git diff --cached --quiet || { git commit -m "scoreboard: $(date +%F)" && git push origin gh-pages; }
+          git diff --cached --quiet && exit 0
+          git commit -m "scoreboard: $(date +%F)"
+          for i in 1 2 3; do
+            git push origin gh-pages && exit 0
+            sleep $((i * 10))
+            git pull --rebase origin gh-pages
+          done
+          exit 1

@@ -8,7 +8,8 @@ so the numbers are not self-reported.
 
 The test counts are served as shields.io endpoint badges from GitHub Pages
 (gh-pages branch), so the README never needs a commit to main (main is
-protected). The README table itself only changes when repos.json does.
+protected). After editing repos.json, run this script and commit README.md;
+the scoreboard-check workflow fails the PR if you forget.
 
 Usage: python scoreboard/build.py [--src DIR] [--badges DIR] [--skip-readme]
   --src DIR      use existing clones in DIR/<repo> instead of cloning.
