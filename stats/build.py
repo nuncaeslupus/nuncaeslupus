@@ -480,6 +480,16 @@ def repo_page(e, s, today):
             f'<a href="{e["stats"]}"><b>Full download stats (all platforms)</b></a>'
         )
     body = []
+    if e.get("gif"):
+        gif = f"https://raw.githubusercontent.com/{OWNER}/{r}/demo/demo.gif"
+        body.append(
+            card(
+                "Demo",
+                f'<img src="{gif}" alt="{esc(r)} demo, re-recorded on each release" '
+                'style="width:100%;border-radius:8px" loading="lazy">',
+                True,
+            )
+        )
 
     b = s["github"]
     t = s.get("traffic")
