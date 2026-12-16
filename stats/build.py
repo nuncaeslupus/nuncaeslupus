@@ -206,6 +206,24 @@ def pypi(pkg, out):
     return merge_daily(os.path.join(out, "pypi.csv"), ["date", "Downloads"], new)
 
 
+def pypi_os(pkg):
+    """Downloads of the last 180 days by operating system, as pip reports it."""
+    try:
+        data = fetch(
+            f"https://pypistats.org/api/packages/{pkg}/system",
+            accept="application/json",
+        )["data"]
+    except (OSError, ValueError, KeyError) as e:
+        log(f"{pkg}: PyPI OS breakdown skipped: {e}")
+        return []
+    names = {"Darwin": "macOS", "null": "Unknown (no installer info)"}
+    tot = {}
+    for d in data:
+        k = names.get(str(d.get("category")), str(d.get("category")))
+        tot[k] = tot.get(k, 0) + d["downloads"]
+    return sorted(tot.items(), key=lambda kv: -kv[1])
+
+
 def chrome(ext_id):
     """(users, rating) from the public listing; the store has no API, so this is best effort."""
     try:
@@ -253,7 +271,18 @@ def amo(slug):
 
 # --------------------------------------------------------------------------- rendering
 
-COLORS = ["#2f6fdb", "#d9822b", "#2e9e6b", "#8a5cd1", "#8a8a90"]
+COLORS = [
+    "#2f6fdb",
+    "#d9822b",
+    "#2e9e6b",
+    "#8a5cd1",
+    "#c9435a",
+    "#1f9fb4",
+    "#b58a12",
+    "#d35fb7",
+    "#6b8e23",
+    "#8a8a90",
+]
 CSS = """
 :root{--bg:#f7f7f5;--card:#fff;--ink:#1d1d1f;--muted:#6b6b70;--line:#e4e4e0;--track:#eeeeea}
 @media (prefers-color-scheme:dark){:root{--bg:#141416;--card:#1e1e21;--ink:#ececef;
@@ -507,6 +536,13 @@ def repo_page(e, s, today):
                 line_chart(rows, ["Downloads"], "PyPI downloads"),
                 True,
             ),
+            card(
+                "Who downloads it: operating system, last 180 days",
+                '<p class="note">Unknown = no pip or OS info: security scanners, mirrors and '
+                "bots. Linux is mostly CI and cloud agents. Windows and macOS are the "
+                "likeliest people.</p>" + bars(s.get("pypi_os", [])),
+                True,
+            ),
             "</div>",
         ]
 
@@ -612,6 +648,49 @@ def index_page(entries, stats, today):
         tiles.append(("Visitors, last 14 days", total["vis"]))
     tiles.append(("PyPI downloads, last 30 days", total["pypi"]))
     body = [kpis(tiles), card("Every repo", table)]
+
+    def pivot(series):
+        """{name: rows} -> rows with one column per name, for one multi-line chart."""
+        days = {}
+        for name, rws in series.items():
+            for x in rws:
+                days.setdefault(x["date"], {"date": x["date"]})[name] = x["value"]
+        return [days[k] for k in sorted(days)]
+
+    charts = []
+    vis = {
+        e["repo"]: [{"date": x["date"], "value": x.get("Visitors")} for x in t["rows"]]
+        for e in entries
+        if (t := stats[e["repo"]].get("traffic"))
+    }
+    if vis:
+        charts.append(("Unique visitors per day, by repo", vis))
+    py = {
+        e["pypi"]: [
+            {"date": x["date"], "value": x.get("Downloads")}
+            for x in stats[e["repo"]]["pypi"]
+        ]
+        for e in entries
+        if "pypi" in e
+    }
+    if py:
+        charts.append(("PyPI downloads per day, by package", py))
+    st = {
+        e["repo"]: [
+            {"date": h["date"], "value": h["stars"]}
+            for h in stats[e["repo"]]["history"]
+        ]
+        for e in entries
+    }
+    charts.append(("Stars by repo (daily snapshot)", st))
+    body.append(
+        '<div class="grid" style="margin-top:14px">'
+        + "".join(
+            card(title, line_chart(pivot(sr), list(sr), title), True)
+            for title, sr in charts
+        )
+        + "</div>"
+    )
     if combined:
         body.append(
             '<div class="grid" style="margin-top:14px">'
@@ -668,6 +747,7 @@ def collect(e, out, today):
     s["traffic"] = traffic(r, out)
     if "pypi" in e:
         s["pypi"] = pypi(e["pypi"], out)
+        s["pypi_os"] = pypi_os(e["pypi"])
     row = {
         "date": today,
         **{k: s["github"][k] for k in ("stars", "forks", "watchers", "issues")},
