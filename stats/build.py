@@ -691,6 +691,10 @@ def collect(e, out, today):
     )
     row = {k: (v if v != "" else old.get(k, "")) for k, v in row.items()}
     s["history"] = merge_daily(os.path.join(out, "history.csv"), HIST, [row])
+    if not s[
+        "stars"
+    ]:  # no timestamps without the PAT: fall back to the daily snapshots
+        s["stars"] = [{"date": h["date"], "Stars": h["stars"]} for h in s["history"]]
     return s
 
 
