@@ -1,36 +1,44 @@
 name: scoreboard
 
+# Recounts test functions in every repo of scoreboard/repos.json and publishes them as
+# shields.io endpoint JSON on gh-pages (<pages>/scoreboard/). The README's Tests badges read
+# those files, so nothing is pushed to main (it is protected).
 on:
   schedule:
-    - cron: "17 5 * * 1" # Mondays 05:17 UTC
+    - cron: "17 5 * * *"
   workflow_dispatch:
   push:
     branches: [main]
     paths: ["scoreboard/**"]
 
-permissions: {}
-
 concurrency:
-  group: scoreboard
-  cancel-in-progress: false
+  group: gh-pages
+
+permissions: {}
 
 jobs:
   update:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Rebuild scoreboard
-        run: python3 scoreboard/build.py
-      - name: Commit if changed
+      - name: Check out gh-pages (created on the first run)
         run: |
-          if git diff --quiet README.md; then
-            echo "No change."
-            exit 0
+          if git fetch --depth 1 origin gh-pages; then
+            git worktree add pages FETCH_HEAD
+            git -C pages switch -c gh-pages
+          else
+            git worktree add --orphan -b gh-pages pages
           fi
+      - name: Count tests
+        run: python3 scoreboard/build.py --skip-readme --badges pages/scoreboard
+      - name: Publish
+        working-directory: pages
+        run: |
+          touch .nojekyll
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "chore: refresh scoreboard" README.md
-          git push
+          git add .nojekyll scoreboard
+          git diff --cached --quiet || { git commit -m "scoreboard: $(date +%F)" && git push origin gh-pages; }

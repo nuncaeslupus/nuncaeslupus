@@ -6,8 +6,14 @@ Every other column is a live badge rendered by a third party (GitHub
 Actions, OpenSSF Scorecard, OpenSSF Best Practices, PyPI, browser stores),
 so the numbers are not self-reported.
 
-Usage: python scoreboard/build.py [--src DIR]
-  --src DIR  use existing clones in DIR/<repo> instead of cloning.
+The test counts are served as shields.io endpoint badges from GitHub Pages
+(gh-pages branch), so the README never needs a commit to main (main is
+protected). The README table itself only changes when repos.json does.
+
+Usage: python scoreboard/build.py [--src DIR] [--badges DIR] [--skip-readme]
+  --src DIR      use existing clones in DIR/<repo> instead of cloning.
+  --badges DIR   write shields endpoint JSON (tests-<repo>.json, tests-total.json) to DIR.
+  --skip-readme  do not rewrite README.md (what the scheduled workflow uses).
 """
 
 from __future__ import annotations
@@ -22,6 +28,7 @@ from pathlib import Path
 OWNER = "nuncaeslupus"
 ROOT = Path(__file__).resolve().parent.parent
 README = ROOT / "README.md"
+PAGES = f"https://{OWNER}.github.io/{OWNER}/scoreboard"
 START = "<!-- scoreboard:start -->"
 END = "<!-- scoreboard:end -->"
 
@@ -68,7 +75,21 @@ def badge(img: str, link: str, alt: str) -> str:
     return f"[![{alt}]({img})]({link})"
 
 
-def row(entry: dict, tests: int) -> str:
+def tests_badge(name: str, label: str = "tests") -> str:
+    url = f"{PAGES}/tests-{name}.json"
+    return f"![{label}](https://img.shields.io/endpoint?url={url})"
+
+
+def write_badges(out: Path, counts: dict[str, int]) -> None:
+    out.mkdir(parents=True, exist_ok=True)
+    items = {**counts, "total": sum(counts.values())}
+    for name, n in items.items():
+        label = "test functions" if name == "total" else "tests"
+        data = {"schemaVersion": 1, "label": label, "message": f"{n:,}", "color": "brightgreen"}
+        (out / f"tests-{name}.json").write_text(json.dumps(data) + "\n", encoding="utf-8")
+
+
+def row(entry: dict) -> str:
     r = entry["repo"]
     gh = f"https://github.com/{OWNER}/{r}"
     ci = badge(f"{gh}/actions/workflows/ci.yml/badge.svg", f"{gh}/actions/workflows/ci.yml", "CI")
@@ -95,22 +116,21 @@ def row(entry: dict, tests: int) -> str:
     users.append(badge(f"https://img.shields.io/github/stars/{OWNER}/{r}?label=stars", f"{gh}/stargazers", "Stars"))
     mutation = entry.get("mutation", "")
     demo = f"[try it]({entry['demo']})" if "demo" in entry else ""
-    return f"| [**{r}**]({gh}) | {entry['what']} | {tests:,} | {mutation} | {ci} | {sc} | {bp} | {' '.join(users)} | {demo} |"
+    return f"| [**{r}**]({gh}) | {entry['what']} | {tests_badge(r)} | {mutation} | {ci} | {sc} | {bp} | {' '.join(users)} | {demo} |"
 
 
-def render(entries: list[dict], counts: dict[str, int]) -> str:
-    total = sum(counts.values())
+def render(entries: list[dict]) -> str:
     lines = [
         START,
         "",
-        f"**{total:,} test functions across {len(entries)} public repos.** Every repo runs CI and CodeQL on each push "
+        f"{tests_badge('total', 'test functions')} across **{len(entries)} public repos**. Every repo runs CI and CodeQL on each push "
         "and is scored by the OpenSSF. The badges below are rendered live by those third parties, not by me.",
         "",
         "| Project | What it does | Tests | Mutation score | CI | Scorecard | Best Practices | Users | Demo |",
         "|---|---|--:|--:|---|---|---|---|---|",
-        *(row(e, counts[e["repo"]]) for e in entries),
+        *(row(e) for e in entries),
         "",
-        "<sub>Tests = test functions in the repo (parametrized cases count once), recounted weekly by "
+        "<sub>Tests = test functions in the repo (parametrized cases count once), recounted daily by "
         "[scoreboard/build.py](scoreboard/build.py). Mutation score = share of injected bugs the tests catch, "
         "from the `mutation` field in [scoreboard/repos.json](scoreboard/repos.json); blank until measured.</sub>",
         "",
@@ -122,22 +142,29 @@ def render(entries: list[dict], counts: dict[str, int]) -> str:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--src", type=Path)
+    parser.add_argument("--badges", type=Path)
+    parser.add_argument("--skip-readme", action="store_true")
     args = parser.parse_args()
     entries = json.loads((Path(__file__).parent / "repos.json").read_text(encoding="utf-8"))
+    if not args.skip_readme:
+        write_readme(entries)
+    if not args.badges:
+        return
     counts: dict[str, int] = {}
     with tempfile.TemporaryDirectory() as tmp:
         for e in entries:
             src = args.src / e["repo"] if args.src else clone(e["repo"], Path(tmp))
             counts[e["repo"]] = count_tests(src)
-    text = README.read_text(encoding="utf-8")
-    block = render(entries, counts)
-    if START in text and END in text:
-        head, rest = text.split(START, 1)
-        text = head + block + rest.split(END, 1)[1]
-    else:
-        raise SystemExit(f"README.md has no {START} ... {END} markers")
-    README.write_text(text, encoding="utf-8")
+    write_badges(args.badges, counts)
     print(json.dumps(counts))
+
+
+def write_readme(entries: list[dict]) -> None:
+    text = README.read_text(encoding="utf-8")
+    if START not in text or END not in text:
+        raise SystemExit(f"README.md has no {START} ... {END} markers")
+    head, rest = text.split(START, 1)
+    README.write_text(head + render(entries) + rest.split(END, 1)[1], encoding="utf-8")
 
 
 if __name__ == "__main__":
