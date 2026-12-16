@@ -93,8 +93,9 @@ def row(entry: dict, tests: int) -> str:
         a = entry["amo"]
         users.append(badge(f"https://img.shields.io/amo/users/{a}?label=Firefox", f"https://addons.mozilla.org/firefox/addon/{a}/", "Firefox users"))
     users.append(badge(f"https://img.shields.io/github/stars/{OWNER}/{r}?label=stars", f"{gh}/stargazers", "Stars"))
+    mutation = entry.get("mutation", "")
     demo = f"[try it]({entry['demo']})" if "demo" in entry else ""
-    return f"| [**{r}**]({gh}) | {entry['what']} | {tests:,} | {ci} | {sc} | {bp} | {' '.join(users)} | {demo} |"
+    return f"| [**{r}**]({gh}) | {entry['what']} | {tests:,} | {mutation} | {ci} | {sc} | {bp} | {' '.join(users)} | {demo} |"
 
 
 def render(entries: list[dict], counts: dict[str, int]) -> str:
@@ -105,12 +106,13 @@ def render(entries: list[dict], counts: dict[str, int]) -> str:
         f"**{total:,} test functions across {len(entries)} public repos.** Every repo runs CI and CodeQL on each push "
         "and is scored by the OpenSSF. The badges below are rendered live by those third parties, not by me.",
         "",
-        "| Project | What it does | Tests | CI | Scorecard | Best Practices | Users | Demo |",
-        "|---|---|--:|---|---|---|---|---|",
+        "| Project | What it does | Tests | Mutation score | CI | Scorecard | Best Practices | Users | Demo |",
+        "|---|---|--:|--:|---|---|---|---|---|",
         *(row(e, counts[e["repo"]]) for e in entries),
         "",
         "<sub>Tests = test functions in the repo (parametrized cases count once), recounted weekly by "
-        "[scoreboard/build.py](scoreboard/build.py).</sub>",
+        "[scoreboard/build.py](scoreboard/build.py). Mutation score = share of injected bugs the tests catch, "
+        "from the `mutation` field in [scoreboard/repos.json](scoreboard/repos.json); blank until measured.</sub>",
         "",
         END,
     ]
