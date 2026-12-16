@@ -49,9 +49,10 @@ def fetch(url, token=None, accept="application/vnd.github+json", raw=False):
 
 
 def gh(path, token=None, **kw):
+    """token None means GH_TOKEN; "" means no token."""
     return fetch(
         f"https://api.github.com/repos/{OWNER}/{path}",
-        token or os.environ.get("GH_TOKEN"),
+        os.environ.get("GH_TOKEN") if token is None else token,
         **kw,
     )
 
@@ -115,7 +116,11 @@ def github_basics(repo):
 
 def star_dates(repo):
     """Day each current star was given (GitHub returns starred_at with this media type)."""
-    stars = gh_pages(f"{repo}/stargazers", accept="application/vnd.github.star+json")
+    # GITHUB_TOKEN is refused here for other repos: use the traffic PAT, or no token at all.
+    token = os.environ.get("TRAFFIC_TOKEN") or ""
+    stars = gh_pages(
+        f"{repo}/stargazers", token=token, accept="application/vnd.github.star+json"
+    )
     return sorted(s["starred_at"][:10] for s in stars)
 
 
@@ -186,9 +191,10 @@ def traffic(repo, out):
 
 def pypi(pkg, out):
     try:
-        data = fetch(f"https://pypistats.org/api/packages/{pkg}/overall?mirrors=false")[
-            "data"
-        ]
+        data = fetch(
+            f"https://pypistats.org/api/packages/{pkg}/overall?mirrors=false",
+            accept="application/json",
+        )["data"]
     except (OSError, ValueError, KeyError) as e:
         log(f"{pkg}: PyPI skipped: {e}")
         data = []
@@ -211,19 +217,31 @@ def chrome(ext_id):
     except OSError as e:
         log(f"chrome skipped: {e}")
         return None, None
-    users = re.search(r">\s*([\d,]+)\+?\s+users?\s*<", page) or re.search(
-        r"([\d,]+)\+?\s+users", page
-    )
-    rating = re.search(r"(\d(?:\.\d)?) out of 5", page)
+    text = re.sub(r"<[^>]+>", " ", page).replace("\xa0", " ")
+    users = re.search(r"([\d,.]+)\s*([KM]?)\+?\s+users?\b", text)
+    rating = re.search(r"(\d(?:\.\d)?) out of 5", text)
+    if not users:
+        i = text.find("user")
+        log(
+            f"chrome: no user count found; near 'user': {text[max(0, i - 80) : i + 40]!r}"
+        )
     return (
-        int(users.group(1).replace(",", "")) if users else None,
-        float(rating.group(1)) if rating else None,
+        int(
+            float(users.group(1).replace(",", ""))
+            * {"K": 1e3, "M": 1e6}.get(users.group(2), 1)
+        )
+        if users
+        else None,
+        float(rating.group(1)) if rating and float(rating.group(1)) > 0 else None,
     )
 
 
 def amo(slug):
     try:
-        d = fetch(f"https://addons.mozilla.org/api/v5/addons/addon/{slug}/")
+        d = fetch(
+            f"https://addons.mozilla.org/api/v5/addons/addon/{slug}/",
+            accept="application/json",
+        )
     except (OSError, ValueError) as e:
         log(f"amo skipped: {e}")
         return None, None
@@ -673,6 +691,10 @@ def collect(e, out, today):
     )
     row = {k: (v if v != "" else old.get(k, "")) for k, v in row.items()}
     s["history"] = merge_daily(os.path.join(out, "history.csv"), HIST, [row])
+    if not s[
+        "stars"
+    ]:  # no timestamps without the PAT: fall back to the daily snapshots
+        s["stars"] = [{"date": h["date"], "Stars": h["stars"]} for h in s["history"]]
     return s
 
 
