@@ -64,6 +64,11 @@ def clone(repo: str, dest: Path) -> Path:
     return target
 
 
+def gif_url(repo: str) -> str:
+    """The README demo GIF, re-recorded on each release onto the repo's `demo` branch."""
+    return f"https://raw.githubusercontent.com/{OWNER}/{repo}/demo/demo.gif"
+
+
 def badge(img: str, link: str, alt: str) -> str:
     return f"[![{alt}]({img})]({link})"
 
@@ -94,7 +99,10 @@ def row(entry: dict, tests: int) -> str:
         users.append(badge(f"https://img.shields.io/amo/users/{a}?label=Firefox", f"https://addons.mozilla.org/firefox/addon/{a}/", "Firefox users"))
     users.append(badge(f"https://img.shields.io/github/stars/{OWNER}/{r}?label=stars", f"{gh}/stargazers", "Stars"))
     mutation = entry.get("mutation", "")
-    demo = f"[try it]({entry['demo']})" if "demo" in entry else ""
+    links = [f"[try it]({entry['demo']})"] if "demo" in entry else []
+    if entry.get("gif"):
+        links.append(f"[GIF]({gif_url(r)})")
+    demo = " · ".join(links)
     return f"| [**{r}**]({gh}) | {entry['what']} | {tests:,} | {mutation} | {ci} | {sc} | {bp} | {' '.join(users)} | {demo} |"
 
 
