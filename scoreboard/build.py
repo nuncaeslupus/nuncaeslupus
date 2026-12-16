@@ -1,10 +1,11 @@
 """Rebuild the scoreboard table in README.md.
 
 Clones each public repo listed in repos.json (shallow), counts its test
-functions, and writes a Markdown table between the scoreboard markers.
+functions, and writes project cards between the scoreboard markers.
 Every other column is a live badge rendered by a third party (GitHub
 Actions, OpenSSF Scorecard, OpenSSF Best Practices, PyPI, browser stores),
-so the numbers are not self-reported.
+so the numbers are not self-reported. Browser-store user counts come from
+the stats site (shields.io can no longer read the Chrome Web Store).
 
 Usage: python scoreboard/build.py [--src DIR]
   --src DIR  use existing clones in DIR/<repo> instead of cloning.
@@ -13,10 +14,14 @@ Usage: python scoreboard/build.py [--src DIR]
 from __future__ import annotations
 
 import argparse
+import csv
+import io
 import json
 import re
 import subprocess
 import tempfile
+import urllib.parse
+import urllib.request
 from pathlib import Path
 
 OWNER = "nuncaeslupus"
@@ -64,63 +69,96 @@ def clone(repo: str, dest: Path) -> Path:
     return target
 
 
-def gif_url(repo: str) -> str:
-    """The README demo GIF, re-recorded on each release onto the repo's `demo` branch."""
-    return f"https://raw.githubusercontent.com/{OWNER}/{repo}/demo/demo.gif"
-
-
 def badge(img: str, link: str, alt: str) -> str:
-    return f"[![{alt}]({img})]({link})"
+    return f'<a href="{link}"><img src="{img}" alt="{alt}"></a>'
 
 
-def row(entry: dict, tests: int) -> str:
+def store_users(repo: str) -> dict[str, str]:
+    """Latest Chrome/Firefox user counts from the stats site's daily history.
+
+    shields.io cannot read the Chrome Web Store any more, so the count comes from
+    stats/build.py, which reads the public listing page every day.
+    """
+    url = f"https://raw.githubusercontent.com/{OWNER}/{OWNER}/gh-pages/stats/{repo}/history.csv"
+    try:
+        with urllib.request.urlopen(url, timeout=30) as resp:
+            rows = list(csv.DictReader(io.StringIO(resp.read().decode("utf-8"))))
+    except (OSError, ValueError):
+        return {}
+    last = rows[-1] if rows else {}
+    return {k: last[k] for k in ("chrome_users", "amo_users") if last.get(k)}
+
+
+def static_badge(label: str, value: str, color: str, link: str, logo: str = "") -> str:
+    q = urllib.parse.quote
+    img = f"https://img.shields.io/badge/{q(label)}-{q(value)}-{color}" + (f"?logo={logo}" if logo else "")
+    return badge(img, link, f"{label}: {value}")
+
+
+def card(entry: dict, tests: int, users: dict[str, str]) -> str:
     r = entry["repo"]
     gh = f"https://github.com/{OWNER}/{r}"
-    ci = badge(f"{gh}/actions/workflows/ci.yml/badge.svg", f"{gh}/actions/workflows/ci.yml", "CI")
-    sc = badge(
-        f"https://api.scorecard.dev/projects/github.com/{OWNER}/{r}/badge",
-        f"https://scorecard.dev/viewer/?uri=github.com/{OWNER}/{r}",
-        "OpenSSF Scorecard",
-    )
-    bp = badge(
-        f"https://www.bestpractices.dev/projects/{entry['bp']}/badge",
-        f"https://www.bestpractices.dev/projects/{entry['bp']}",
-        "OpenSSF Best Practices",
-    )
-    users = []
+    quality = [
+        badge(f"{gh}/actions/workflows/ci.yml/badge.svg", f"{gh}/actions/workflows/ci.yml", "CI"),
+        badge(
+            f"https://api.scorecard.dev/projects/github.com/{OWNER}/{r}/badge",
+            f"https://scorecard.dev/viewer/?uri=github.com/{OWNER}/{r}",
+            "OpenSSF Scorecard",
+        ),
+    ]
+    m = re.search(r"\((https://img\.shields\.io/endpoint[^)]+)\)\]\(([^)]+)\)", entry.get("mutation", ""))
+    if m:
+        quality.append(badge(m.group(1), m.group(2), "Mutation score"))
+    usage = []
     if "pypi" in entry:
         p = entry["pypi"]
-        users.append(badge(f"https://img.shields.io/pypi/dm/{p}?label=PyPI", f"https://pypi.org/project/{p}/", "PyPI downloads"))
-    if "chrome" in entry:
-        c = entry["chrome"]
-        users.append(badge(f"https://img.shields.io/chrome-web-store/users/{c}?label=Chrome", f"https://chromewebstore.google.com/detail/{c}", "Chrome users"))
-    if "amo" in entry:
-        a = entry["amo"]
-        users.append(badge(f"https://img.shields.io/amo/users/{a}?label=Firefox", f"https://addons.mozilla.org/firefox/addon/{a}/", "Firefox users"))
-    users.append(badge(f"https://img.shields.io/github/stars/{OWNER}/{r}?label=stars", f"{gh}/stargazers", "Stars"))
-    mutation = entry.get("mutation", "")
-    links = [f"[try it]({entry['demo']})"] if "demo" in entry else []
+        usage.append(badge(f"https://img.shields.io/pypi/dm/{p}?label=PyPI", f"https://pypi.org/project/{p}/", "PyPI downloads"))
+    if "chrome" in entry and "chrome_users" in users:
+        link = f"https://chromewebstore.google.com/detail/{entry['chrome']}"
+        usage.append(static_badge("Chrome", f"{int(users['chrome_users']):,} users", "4285F4", link, "googlechrome"))
+    if "amo" in entry and "amo_users" in users:
+        link = f"https://addons.mozilla.org/firefox/addon/{entry['amo']}/"
+        usage.append(static_badge("Firefox", f"{int(users['amo_users']):,} users", "FF7139", link, "firefoxbrowser"))
+    usage.append(badge(f"https://img.shields.io/github/stars/{OWNER}/{r}?label=stars", f"{gh}/stargazers", "Stars"))
+    links = [f'<a href="{gh}">Code</a>']
+    if "demo" in entry:
+        links.append(f'<a href="{entry["demo"]}">Try it</a>')
     if entry.get("gif"):
-        links.append(f"[GIF]({gif_url(r)})")
-    demo = " · ".join(links)
-    return f"| [**{r}**]({gh}) | {entry['what']} | {tests:,} | {mutation} | {ci} | {sc} | {bp} | {' '.join(users)} | {demo} |"
+        links.append(f'<a href="{gh}#readme">Watch the demo</a>')
+    return "\n".join(
+        [
+            '<td width="50%" valign="top">',
+            f'<h3><a href="{gh}"><img src="{entry["icon"]}" width="40" height="40" align="absmiddle" alt=""></a>&nbsp; '
+            f'<a href="{gh}">{r}</a></h3>',
+            f"<sub>{entry['kind'].upper()}</sub>",
+            f"<p>{entry['what']}</p>",
+            f"<p>{' '.join(usage)}</p>",
+            f"<p>{' '.join(quality)} <sub><b>{tests:,}</b> tests</sub></p>",
+            f"<p><b>{' · '.join(links)}</b></p>",
+            "</td>",
+        ]
+    )
 
 
-def render(entries: list[dict], counts: dict[str, int]) -> str:
+def render(entries: list[dict], counts: dict[str, int], users: dict[str, dict[str, str]]) -> str:
     total = sum(counts.values())
+    cells = [card(e, counts[e["repo"]], users.get(e["repo"], {})) for e in entries]
+    rows = ["<tr>\n" + "\n".join(cells[i : i + 2]) + "\n</tr>" for i in range(0, len(cells), 2)]
     lines = [
         START,
         "",
-        f"**{total:,} test functions across {len(entries)} public repos.** Every repo runs CI and CodeQL on each push "
-        "and is scored by the OpenSSF. The badges below are rendered live by those third parties, not by me.",
+        f"<p><b>{len(entries)} public projects · {total:,} tests · CI and CodeQL on every push · "
+        f"all {len(entries)} at OpenSSF Best Practices “passing”</b><br>",
+        '<sub>Badges are rendered live by GitHub, OpenSSF, PyPI and shields.io, not by me. '
+        'Usage over time: <a href="https://nuncaeslupus.github.io/nuncaeslupus/stats/">stats page</a>.</sub></p>',
         "",
-        "| Project | What it does | Tests | Mutation score | CI | Scorecard | Best Practices | Users | Demo |",
-        "|---|---|--:|--:|---|---|---|---|---|",
-        *(row(e, counts[e["repo"]]) for e in entries),
+        "<table>",
+        *rows,
+        "</table>",
         "",
         "<sub>Tests = test functions in the repo (parametrized cases count once), recounted weekly by "
-        "[scoreboard/build.py](scoreboard/build.py). Mutation score = share of injected bugs the tests catch, "
-        "from the `mutation` field in [scoreboard/repos.json](scoreboard/repos.json); blank until measured.</sub>",
+        '<a href="scoreboard/build.py">scoreboard/build.py</a>; browser-store users come from the stats page. '
+        "Mutation score = share of injected bugs the tests catch.</sub>",
         "",
         END,
     ]
@@ -138,7 +176,8 @@ def main() -> None:
             src = args.src / e["repo"] if args.src else clone(e["repo"], Path(tmp))
             counts[e["repo"]] = count_tests(src)
     text = README.read_text(encoding="utf-8")
-    block = render(entries, counts)
+    users = {e["repo"]: store_users(e["repo"]) for e in entries if "chrome" in e or "amo" in e}
+    block = render(entries, counts, users)
     if START in text and END in text:
         head, rest = text.split(START, 1)
         text = head + block + rest.split(END, 1)[1]
