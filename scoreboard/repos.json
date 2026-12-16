@@ -1,0 +1,12 @@
+[
+  {"repo": "integral-job-search", "what": "Candidate-centred job search run as a conversation in Claude Code", "bp": 18042},
+  {"repo": "claude-arsenal", "what": "Claude Code plugins: specs first, failing tests first, gated task queue", "bp": 18048},
+  {"repo": "drawspec", "what": "JSON spec with no coordinates to clean SVG diagrams, so an LLM can draw", "bp": 18043, "pypi": "drawspec", "demo": "https://nuncaeslupus.github.io/drawspec/docs/playground/"},
+  {"repo": "doc-control", "what": "Lets AI agents edit Word files; every change is a tracked change", "bp": 18049, "pypi": "doc-control"},
+  {"repo": "ai-chat-exporter", "what": "Browser extension: export ChatGPT, Claude and Gemini chats to PDF, MD, DOCX", "bp": 18046, "chrome": "jnllafelflonllnhccgofcakopbpjahf", "amo": "ai-chat-exporter-and-printer", "demo": "https://chromewebstore.google.com/detail/ai-chat-exporter/jnllafelflonllnhccgofcakopbpjahf"},
+  {"repo": "nacho-viewer", "what": "Desktop Markdown viewer for Linux, Windows and macOS (Tauri)", "bp": 18047, "demo": "https://nuncaeslupus.github.io/nacho-viewer/"},
+  {"repo": "research-buddy", "what": "Versioned Markdown research documents built into a single-file HTML site", "bp": 18045, "pypi": "research-buddy"},
+  {"repo": "literary-critic", "what": "An LLM reads a whole novel manuscript and advises like a professional editor", "bp": 18050},
+  {"repo": "image-to-svg", "what": "Raster-to-SVG converter in the browser; nothing is uploaded", "bp": 18051, "demo": "https://nuncaeslupus.github.io/image-to-svg/"},
+  {"repo": "comparador-luz-gas", "what": "MCP server for Spain's CNMC energy-offer comparator", "bp": 18052, "pypi": "comparador-luz-gas"}
+]
