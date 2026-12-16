@@ -316,7 +316,20 @@ const tip = document.getElementById("tip");
 document.addEventListener("pointermove", e => {
   const t = e.target.closest("[data-tip]");
   if (!t) { tip.style.display = "none"; return; }
-  tip.textContent = t.dataset.tip;
+  // One line per series, each with its colour swatch; the first line (the day) in bold.
+  const lines = t.dataset.tip.split("\n"), cols = (t.dataset.colors || "").split("|");
+  tip.replaceChildren(...lines.map((text, i) => {
+    const row = document.createElement("div");
+    if (lines.length > 1 && i === 0) row.style.fontWeight = "600";
+    const c = cols[i - (lines.length > 1 ? 1 : 0)];
+    if (c && (lines.length === 1 || i > 0)) {
+      const sw = document.createElement("i");
+      sw.style.cssText = "display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px;border:1px solid var(--bg);background:" + c;
+      row.append(sw);
+    }
+    row.append(text);
+    return row;
+  }));
   tip.style.display = "block";
   const r = tip.getBoundingClientRect();
   tip.style.left = Math.max(4, Math.min(e.clientX + 12, innerWidth - r.width - 4)) + "px";
@@ -380,8 +393,8 @@ def line_chart(rows, names, what, height=180):
     edges = [0, *((a + b) / 2 for a, b in itertools.pairwise(xs)), w]
     bands = "".join(
         f'<rect class="band" x="{edges[i]:.1f}" y="0" width="{edges[i + 1] - edges[i]:.1f}" height="{h}" '
-        f'data-tip="{d} · '
-        + esc(", ".join(f"{n} {v[k]}" for k, n in enumerate(names)))
+        f'data-colors="{"|".join(COLORS[: len(names)])}" data-tip="{d}&#10;'
+        + "&#10;".join(esc(f"{n}: {v[k]:,}") for k, n in enumerate(names))
         + '"/>'
         for i, (d, v) in enumerate(pts)
     )
