@@ -690,6 +690,14 @@ def index_page(entries, stats, today):
                 days.setdefault(x["date"], {"date": x["date"]})[name] = x["value"]
         return [days[k] for k in sorted(days)]
 
+    def top(series, title):
+        """At most len(COLORS) lines in one chart: the series with the highest latest value."""
+        if len(series) <= len(COLORS):
+            return title, series
+        last = {k: num(v[-1]["value"]) if v else 0 for k, v in series.items()}
+        keep = sorted(series, key=lambda k: -last[k])[: len(COLORS)]
+        return f"{title} (top {len(COLORS)})", {k: series[k] for k in keep}
+
     charts = []
     vis = {
         e["repo"]: [{"date": x["date"], "value": x.get("Visitors")} for x in t["rows"]]
@@ -697,7 +705,7 @@ def index_page(entries, stats, today):
         if (t := stats[e["repo"]].get("traffic"))
     }
     if vis:
-        charts.append(("Unique visitors per day, by repo", vis))
+        charts.append(top(vis, "Unique visitors per day, by repo"))
     py = {
         e["pypi"]: [
             {"date": x["date"], "value": x.get("Downloads")}
@@ -707,7 +715,7 @@ def index_page(entries, stats, today):
         if "pypi" in e
     }
     if py:
-        charts.append(("PyPI downloads per day, by package", py))
+        charts.append(top(py, "PyPI downloads per day, by package"))
     st = {
         e["repo"]: [
             {"date": h["date"], "value": h["stars"]}
@@ -715,7 +723,7 @@ def index_page(entries, stats, today):
         ]
         for e in entries
     }
-    charts.append(("Stars by repo (daily snapshot)", st))
+    charts.append(top(st, "Stars by repo (daily snapshot)"))
     body.append(
         '<div class="grid" style="margin-top:14px">'
         + "".join(
