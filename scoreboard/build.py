@@ -142,13 +142,15 @@ def card(entry: dict, tests: int, users: dict[str, str]) -> str:
 
 def render(entries: list[dict], counts: dict[str, int], users: dict[str, dict[str, str]]) -> str:
     total = sum(counts.values())
+    bp = sum(1 for e in entries if "bp" in e)
+    bp_text = f"all {bp}" if bp == len(entries) else f"{bp} of {len(entries)}"
     cells = [card(e, counts[e["repo"]], users.get(e["repo"], {})) for e in entries]
     rows = ["<tr>\n" + "\n".join(cells[i : i + 2]) + "\n</tr>" for i in range(0, len(cells), 2)]
     lines = [
         START,
         "",
         f"<p><b>{len(entries)} public projects · {total:,} tests · CI and CodeQL on every push · "
-        f"all {len(entries)} at OpenSSF Best Practices “passing”</b><br>",
+        f"{bp_text} at OpenSSF Best Practices “passing”</b><br>",
         '<sub>Badges are rendered live by GitHub, OpenSSF, PyPI and shields.io, not by me. '
         'Usage over time: <a href="https://nuncaeslupus.github.io/nuncaeslupus/stats/">stats page</a>.</sub></p>',
         "",
