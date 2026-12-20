@@ -1,0 +1,57 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>homebrew-tap</title>
+<style>
+:root{--bg:#f7f7f5;--card:#fff;--ink:#1d1d1f;--muted:#6b6b70;--line:#e4e4e0;--track:#eeeeea}
+@media (prefers-color-scheme:dark){:root{--bg:#141416;--card:#1e1e21;--ink:#ececef;
+--muted:#9a9aa2;--line:#2e2e33;--track:#2a2a2f}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);
+font:15px/1.45 system-ui,sans-serif}main{max-width:1000px;margin:0 auto;padding:28px 16px 48px}
+h1{font-size:24px;margin:0}h2{font-size:15px;margin:0 0 12px}h3{font-size:13px;color:var(--muted);margin:22px 0 10px;
+text-transform:uppercase;letter-spacing:.05em}.sub{color:var(--muted);margin:4px 0 20px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.kpis{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));margin-bottom:14px}
+.kpi b{display:block;font-size:26px;font-variant-numeric:tabular-nums}.kpi span{color:var(--muted);font-size:13px}
+.wide{grid-column:1/-1}.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--muted);margin-bottom:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
+.row{display:grid;grid-template-columns:minmax(80px,40%) 1fr 44px;gap:8px;align-items:center;font-size:13px;margin:5px 0}
+.row span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .n{text-align:right;font-variant-numeric:tabular-nums}.bar{display:flex;height:14px;
+background:var(--track);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%}
+.axis{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.note{color:var(--muted);font-size:13px}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:7px 8px;text-align:right;border-bottom:1px solid var(--line);
+font-variant-numeric:tabular-nums;white-space:nowrap}td:first-child,th:first-child{text-align:left}
+th{color:var(--muted);font-weight:500;font-size:12px}.scroll{overflow-x:auto}
+.band{fill:var(--ink);opacity:0}.band:hover{opacity:.08}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);padding:4px 8px;
+border-radius:6px;font-size:13px;white-space:nowrap;display:none;z-index:9}
+footer{color:var(--muted);font-size:13px;margin-top:20px}a{color:inherit}.back{color:var(--muted);font-size:13px}
+</style></head><body><main><a class="back" href="../">← All repos</a><h1>homebrew-tap</h1><p class="sub">Homebrew tap for Nacho Viewer<br><a href="https://github.com/nuncaeslupus/homebrew-tap">GitHub</a></p><h3>GitHub</h3><div class="kpis"><div class="card kpi"><b>0</b><span>Stars</span></div><div class="card kpi"><b>0</b><span>Forks</span></div><div class="card kpi"><b>0</b><span>Watchers</span></div><div class="card kpi"><b>0</b><span>Open issues + PRs</span></div></div><div class="grid"><div class="card wide"><h2>Traffic</h2><p class="note">Views and clones appear once the TRAFFIC_TOKEN secret is set.</p></div><div class="card wide"><h2>Stars over time</h2><p class="note">The trend appears once there are two days of data.</p></div></div>
+<footer>Updated 2026-12-20 by <a href="https://github.com/nuncaeslupus/nuncaeslupus/blob/main/stats/build.py">stats/build.py</a>.
+Each number comes from its own platform: GitHub, PyPI (pypistats.org, without mirrors), Chrome Web Store, Firefox Add-ons.
+Data as CSV in each repo's folder.</footer></main><div id="tip"></div><script>
+const tip = document.getElementById("tip");
+document.addEventListener("pointermove", e => {
+  const t = e.target.closest("[data-tip]");
+  if (!t) { tip.style.display = "none"; return; }
+  // One line per series, each with its colour swatch; the first line (the day) in bold.
+  const lines = t.dataset.tip.split("\n"), cols = (t.dataset.colors || "").split("|");
+  tip.replaceChildren(...lines.map((text, i) => {
+    const row = document.createElement("div");
+    if (lines.length > 1 && i === 0) row.style.fontWeight = "600";
+    const c = cols[i - (lines.length > 1 ? 1 : 0)];
+    if (c && (lines.length === 1 || i > 0)) {
+      const sw = document.createElement("i");
+      sw.style.cssText = "display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px;border:1px solid var(--bg);background:" + c;
+      row.append(sw);
+    }
+    row.append(text);
+    return row;
+  }));
+  tip.style.display = "block";
+  const r = tip.getBoundingClientRect();
+  tip.style.left = Math.max(4, Math.min(e.clientX + 12, innerWidth - r.width - 4)) + "px";
+  tip.style.top = Math.max(4, e.clientY - r.height - 10) + "px";
+});
+document.addEventListener("pointerleave", () => { tip.style.display = "none"; });
+</script></body></html>
