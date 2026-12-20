@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
-"""Usage statistics site for every repo in scoreboard/repos.json: `build.py <out dir>`.
+"""Usage statistics site for every public repo of OWNER: `build.py <out dir>`.
+
+The repo list is read from GitHub on each run (public, not forks, not archived, not the
+profile repo itself), so a new public repo shows up by itself. scoreboard/repos.json sets
+the order and adds what GitHub does not know (pypi, chrome, amo, stats, gif); a repo that
+is not in it is listed after those, with its GitHub description. If the listing fails,
+repos.json alone is used.
 
 One overview page plus one page per repo, published on gh-pages under /stats/. Each source
 is read from its own platform and never mixed with another:
@@ -481,7 +487,11 @@ def repo_page(e, s, today):
         )
     body = []
     if e.get("gif"):
-        gif = f"https://raw.githubusercontent.com/{OWNER}/{r}/demo/demo.gif"
+        # true: demo.yml's GIF on the `demo` branch; a string: that path on the default branch.
+        path = e["gif"] if isinstance(e["gif"], str) else None
+        gif = f"https://raw.githubusercontent.com/{OWNER}/{r}/" + (
+            f"HEAD/{path}" if path else "demo/demo.gif"
+        )
         body.append(
             card(
                 "Demo",
@@ -801,9 +811,47 @@ def collect(e, out, today):
     return s
 
 
+def public_repos():
+    """Names and descriptions of OWNER's public repos, minus forks, archived ones and the
+    profile repo, in creation order."""
+    out = []
+    for page in range(1, 11):
+        batch = fetch(
+            f"https://api.github.com/users/{OWNER}/repos?type=owner&sort=created"
+            f"&direction=asc&per_page=100&page={page}",
+            os.environ.get("GH_TOKEN"),
+        )
+        out += [
+            {"repo": r["name"], "what": r.get("description") or ""}
+            for r in batch
+            if not (r["private"] or r["fork"] or r["archived"] or r["name"] == OWNER)
+        ]
+        if len(batch) < 100:
+            break
+    return out
+
+
+def all_entries(listed, curated):
+    """curated (repos.json) order first, then every other listed repo. A curated repo that
+    GitHub no longer lists as public is dropped, unless the listing itself failed."""
+    if listed is None:
+        return curated
+    names = {r["repo"] for r in listed}
+    known = {e["repo"] for e in curated}
+    return [e for e in curated if e["repo"] in names] + [
+        r for r in listed if r["repo"] not in known
+    ]
+
+
 def main(out):
     with open(os.path.join(ROOT, "scoreboard", "repos.json")) as f:
-        entries = json.load(f)
+        curated = json.load(f)
+    try:
+        listed = public_repos()
+    except (OSError, ValueError, KeyError) as err:
+        log(f"repo listing failed, using repos.json only: {err}")
+        listed = None
+    entries = all_entries(listed, curated)
     today = datetime.datetime.now(datetime.UTC).date().isoformat()
     os.makedirs(out, exist_ok=True)
     stats = {}
