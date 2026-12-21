@@ -4,7 +4,7 @@ I build tools that make LLM agents do careful, measurable work, and the small ut
 
 <!-- scoreboard:start -->
 
-<p><b>11 public projects · 12,721 tests · CI and CodeQL on every push · 10 of 11 at OpenSSF Best Practices “passing”</b><br>
+<p><b>11 public projects · 12,816 tests · CI and CodeQL on every push · all 11 at OpenSSF Best Practices “passing”</b><br>
 <sub>Badges are rendered live by GitHub, OpenSSF, PyPI and shields.io, not by me. Usage over time: <a href="https://nuncaeslupus.github.io/nuncaeslupus/stats/">stats page</a>.</sub></p>
 
 <table>
@@ -40,7 +40,7 @@ I build tools that make LLM agents do careful, measurable work, and the small ut
 <sub>PYTHON CLI · GITHUB ACTION</sub>
 <p>Promo videos from a JSON storyboard, written by an AI agent and rendered in CI</p>
 <p><a href="https://github.com/nuncaeslupus/reelspec/stargazers"><img src="https://img.shields.io/github/stars/nuncaeslupus/reelspec?label=stars" alt="Stars"></a></p>
-<p><a href="https://github.com/nuncaeslupus/reelspec/actions/workflows/ci.yml"><img src="https://github.com/nuncaeslupus/reelspec/actions/workflows/ci.yml/badge.svg" alt="CI"></a> <a href="https://scorecard.dev/viewer/?uri=github.com/nuncaeslupus/reelspec"><img src="https://api.scorecard.dev/projects/github.com/nuncaeslupus/reelspec/badge" alt="OpenSSF Scorecard"></a> <sub><b>528</b> tests</sub></p>
+<p><a href="https://github.com/nuncaeslupus/reelspec/actions/workflows/ci.yml"><img src="https://github.com/nuncaeslupus/reelspec/actions/workflows/ci.yml/badge.svg" alt="CI"></a> <a href="https://scorecard.dev/viewer/?uri=github.com/nuncaeslupus/reelspec"><img src="https://api.scorecard.dev/projects/github.com/nuncaeslupus/reelspec/badge" alt="OpenSSF Scorecard"></a> <sub><b>623</b> tests</sub></p>
 <p><b><a href="https://github.com/nuncaeslupus/reelspec">Code</a> · <a href="https://github.com/nuncaeslupus/reelspec#readme">Watch the demo</a></b></p>
 </td>
 </tr>
@@ -57,7 +57,7 @@ I build tools that make LLM agents do careful, measurable work, and the small ut
 <h3><a href="https://github.com/nuncaeslupus/ai-chat-exporter"><img src="icons/ai-chat-exporter.png" width="40" height="40" align="absmiddle" alt=""></a>&nbsp; <a href="https://github.com/nuncaeslupus/ai-chat-exporter">ai-chat-exporter</a></h3>
 <sub>CHROME & FIREFOX EXTENSION</sub>
 <p>Browser extension: export ChatGPT, Claude and Gemini chats to PDF, MD, DOCX</p>
-<p><a href="https://chromewebstore.google.com/detail/jnllafelflonllnhccgofcakopbpjahf"><img src="https://img.shields.io/badge/Chrome-356%20users-4285F4?logo=googlechrome" alt="Chrome: 356 users"></a> <a href="https://addons.mozilla.org/firefox/addon/ai-chat-exporter-and-printer/"><img src="https://img.shields.io/badge/Firefox-136%20users-FF7139?logo=firefoxbrowser" alt="Firefox: 136 users"></a> <a href="https://github.com/nuncaeslupus/ai-chat-exporter/stargazers"><img src="https://img.shields.io/github/stars/nuncaeslupus/ai-chat-exporter?label=stars" alt="Stars"></a></p>
+<p><a href="https://chromewebstore.google.com/detail/jnllafelflonllnhccgofcakopbpjahf"><img src="https://img.shields.io/badge/Chrome-368%20users-4285F4?logo=googlechrome" alt="Chrome: 368 users"></a> <a href="https://addons.mozilla.org/firefox/addon/ai-chat-exporter-and-printer/"><img src="https://img.shields.io/badge/Firefox-135%20users-FF7139?logo=firefoxbrowser" alt="Firefox: 135 users"></a> <a href="https://github.com/nuncaeslupus/ai-chat-exporter/stargazers"><img src="https://img.shields.io/github/stars/nuncaeslupus/ai-chat-exporter?label=stars" alt="Stars"></a></p>
 <p><a href="https://github.com/nuncaeslupus/ai-chat-exporter/actions/workflows/ci.yml"><img src="https://github.com/nuncaeslupus/ai-chat-exporter/actions/workflows/ci.yml/badge.svg" alt="CI"></a> <a href="https://scorecard.dev/viewer/?uri=github.com/nuncaeslupus/ai-chat-exporter"><img src="https://api.scorecard.dev/projects/github.com/nuncaeslupus/ai-chat-exporter/badge" alt="OpenSSF Scorecard"></a> <sub><b>1,278</b> tests</sub></p>
 <p><b><a href="https://github.com/nuncaeslupus/ai-chat-exporter">Code</a> · <a href="https://chromewebstore.google.com/detail/ai-chat-exporter/jnllafelflonllnhccgofcakopbpjahf">Try it</a> · <a href="https://github.com/nuncaeslupus/ai-chat-exporter#readme">Watch the demo</a></b></p>
 </td>
