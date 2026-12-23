@@ -4,7 +4,7 @@ I build tools that make LLM agents do careful, measurable work, and the small ut
 
 <!-- scoreboard:start -->
 
-<p><b>11 public projects · 12,816 tests · CI and CodeQL on every push · all 11 at OpenSSF Best Practices “passing”</b><br>
+<p><b>11 public projects · 13,060 tests · CI and CodeQL on every push · all 11 at OpenSSF Best Practices “passing”</b><br>
 <sub>Badges are rendered live by GitHub, OpenSSF, PyPI and shields.io, not by me. Usage over time: <a href="https://nuncaeslupus.github.io/nuncaeslupus/stats/">stats page</a>.</sub></p>
 
 <table>
@@ -32,7 +32,7 @@ I build tools that make LLM agents do careful, measurable work, and the small ut
 <sub>MCP SERVER · PYTHON LIBRARY</sub>
 <p>JSON spec with no coordinates to clean SVG diagrams, so an LLM can draw</p>
 <p><a href="https://pypi.org/project/drawspec/"><img src="https://img.shields.io/pypi/dm/drawspec?label=PyPI" alt="PyPI downloads"></a> <a href="https://github.com/nuncaeslupus/drawspec/stargazers"><img src="https://img.shields.io/github/stars/nuncaeslupus/drawspec?label=stars" alt="Stars"></a></p>
-<p><a href="https://github.com/nuncaeslupus/drawspec/actions/workflows/ci.yml"><img src="https://github.com/nuncaeslupus/drawspec/actions/workflows/ci.yml/badge.svg" alt="CI"></a> <a href="https://scorecard.dev/viewer/?uri=github.com/nuncaeslupus/drawspec"><img src="https://api.scorecard.dev/projects/github.com/nuncaeslupus/drawspec/badge" alt="OpenSSF Scorecard"></a> <a href="https://github.com/nuncaeslupus/drawspec/actions/workflows/mutation.yml"><img src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/nuncaeslupus/drawspec/badges/mutation.json" alt="Mutation score"></a> <sub><b>2,751</b> tests</sub></p>
+<p><a href="https://github.com/nuncaeslupus/drawspec/actions/workflows/ci.yml"><img src="https://github.com/nuncaeslupus/drawspec/actions/workflows/ci.yml/badge.svg" alt="CI"></a> <a href="https://scorecard.dev/viewer/?uri=github.com/nuncaeslupus/drawspec"><img src="https://api.scorecard.dev/projects/github.com/nuncaeslupus/drawspec/badge" alt="OpenSSF Scorecard"></a> <a href="https://github.com/nuncaeslupus/drawspec/actions/workflows/mutation.yml"><img src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/nuncaeslupus/drawspec/badges/mutation.json" alt="Mutation score"></a> <sub><b>2,773</b> tests</sub></p>
 <p><b><a href="https://github.com/nuncaeslupus/drawspec">Code</a> · <a href="https://nuncaeslupus.github.io/drawspec/docs/playground/">Try it</a> · <a href="https://github.com/nuncaeslupus/drawspec#readme">Watch the demo</a></b></p>
 </td>
 <td width="50%" valign="top">
@@ -40,7 +40,7 @@ I build tools that make LLM agents do careful, measurable work, and the small ut
 <sub>PYTHON CLI · GITHUB ACTION</sub>
 <p>Promo videos from a JSON storyboard, written by an AI agent and rendered in CI</p>
 <p><a href="https://github.com/nuncaeslupus/reelspec/stargazers"><img src="https://img.shields.io/github/stars/nuncaeslupus/reelspec?label=stars" alt="Stars"></a></p>
-<p><a href="https://github.com/nuncaeslupus/reelspec/actions/workflows/ci.yml"><img src="https://github.com/nuncaeslupus/reelspec/actions/workflows/ci.yml/badge.svg" alt="CI"></a> <a href="https://scorecard.dev/viewer/?uri=github.com/nuncaeslupus/reelspec"><img src="https://api.scorecard.dev/projects/github.com/nuncaeslupus/reelspec/badge" alt="OpenSSF Scorecard"></a> <sub><b>623</b> tests</sub></p>
+<p><a href="https://github.com/nuncaeslupus/reelspec/actions/workflows/ci.yml"><img src="https://github.com/nuncaeslupus/reelspec/actions/workflows/ci.yml/badge.svg" alt="CI"></a> <a href="https://scorecard.dev/viewer/?uri=github.com/nuncaeslupus/reelspec"><img src="https://api.scorecard.dev/projects/github.com/nuncaeslupus/reelspec/badge" alt="OpenSSF Scorecard"></a> <sub><b>822</b> tests</sub></p>
 <p><b><a href="https://github.com/nuncaeslupus/reelspec">Code</a> · <a href="https://github.com/nuncaeslupus/reelspec#readme">Watch the demo</a></b></p>
 </td>
 </tr>
@@ -50,15 +50,15 @@ I build tools that make LLM agents do careful, measurable work, and the small ut
 <sub>MCP SERVER · PYTHON LIBRARY</sub>
 <p>Lets AI agents edit Word files; every change is a tracked change</p>
 <p><a href="https://pypi.org/project/doc-control/"><img src="https://img.shields.io/pypi/dm/doc-control?label=PyPI" alt="PyPI downloads"></a> <a href="https://github.com/nuncaeslupus/doc-control/stargazers"><img src="https://img.shields.io/github/stars/nuncaeslupus/doc-control?label=stars" alt="Stars"></a></p>
-<p><a href="https://github.com/nuncaeslupus/doc-control/actions/workflows/ci.yml"><img src="https://github.com/nuncaeslupus/doc-control/actions/workflows/ci.yml/badge.svg" alt="CI"></a> <a href="https://scorecard.dev/viewer/?uri=github.com/nuncaeslupus/doc-control"><img src="https://api.scorecard.dev/projects/github.com/nuncaeslupus/doc-control/badge" alt="OpenSSF Scorecard"></a> <sub><b>1,332</b> tests</sub></p>
+<p><a href="https://github.com/nuncaeslupus/doc-control/actions/workflows/ci.yml"><img src="https://github.com/nuncaeslupus/doc-control/actions/workflows/ci.yml/badge.svg" alt="CI"></a> <a href="https://scorecard.dev/viewer/?uri=github.com/nuncaeslupus/doc-control"><img src="https://api.scorecard.dev/projects/github.com/nuncaeslupus/doc-control/badge" alt="OpenSSF Scorecard"></a> <sub><b>1,346</b> tests</sub></p>
 <p><b><a href="https://github.com/nuncaeslupus/doc-control">Code</a> · <a href="https://github.com/nuncaeslupus/doc-control#readme">Watch the demo</a></b></p>
 </td>
 <td width="50%" valign="top">
 <h3><a href="https://github.com/nuncaeslupus/ai-chat-exporter"><img src="https://raw.githubusercontent.com/nuncaeslupus/ai-chat-exporter/HEAD/docs/logo.svg" width="40" height="40" align="absmiddle" alt=""></a>&nbsp; <a href="https://github.com/nuncaeslupus/ai-chat-exporter">ai-chat-exporter</a></h3>
 <sub>CHROME & FIREFOX EXTENSION</sub>
 <p>Browser extension: export ChatGPT, Claude and Gemini chats to PDF, MD, DOCX</p>
-<p><a href="https://chromewebstore.google.com/detail/jnllafelflonllnhccgofcakopbpjahf"><img src="https://img.shields.io/badge/Chrome-368%20users-4285F4?logo=googlechrome" alt="Chrome: 368 users"></a> <a href="https://addons.mozilla.org/firefox/addon/ai-chat-exporter-and-printer/"><img src="https://img.shields.io/badge/Firefox-135%20users-FF7139?logo=firefoxbrowser" alt="Firefox: 135 users"></a> <a href="https://github.com/nuncaeslupus/ai-chat-exporter/stargazers"><img src="https://img.shields.io/github/stars/nuncaeslupus/ai-chat-exporter?label=stars" alt="Stars"></a></p>
-<p><a href="https://github.com/nuncaeslupus/ai-chat-exporter/actions/workflows/ci.yml"><img src="https://github.com/nuncaeslupus/ai-chat-exporter/actions/workflows/ci.yml/badge.svg" alt="CI"></a> <a href="https://scorecard.dev/viewer/?uri=github.com/nuncaeslupus/ai-chat-exporter"><img src="https://api.scorecard.dev/projects/github.com/nuncaeslupus/ai-chat-exporter/badge" alt="OpenSSF Scorecard"></a> <sub><b>1,278</b> tests</sub></p>
+<p><a href="https://chromewebstore.google.com/detail/jnllafelflonllnhccgofcakopbpjahf"><img src="https://img.shields.io/badge/Chrome-368%20users-4285F4?logo=googlechrome" alt="Chrome: 368 users"></a> <a href="https://addons.mozilla.org/firefox/addon/ai-chat-exporter-and-printer/"><img src="https://img.shields.io/badge/Firefox-134%20users-FF7139?logo=firefoxbrowser" alt="Firefox: 134 users"></a> <a href="https://github.com/nuncaeslupus/ai-chat-exporter/stargazers"><img src="https://img.shields.io/github/stars/nuncaeslupus/ai-chat-exporter?label=stars" alt="Stars"></a></p>
+<p><a href="https://github.com/nuncaeslupus/ai-chat-exporter/actions/workflows/ci.yml"><img src="https://github.com/nuncaeslupus/ai-chat-exporter/actions/workflows/ci.yml/badge.svg" alt="CI"></a> <a href="https://scorecard.dev/viewer/?uri=github.com/nuncaeslupus/ai-chat-exporter"><img src="https://api.scorecard.dev/projects/github.com/nuncaeslupus/ai-chat-exporter/badge" alt="OpenSSF Scorecard"></a> <sub><b>1,286</b> tests</sub></p>
 <p><b><a href="https://github.com/nuncaeslupus/ai-chat-exporter">Code</a> · <a href="https://chromewebstore.google.com/detail/ai-chat-exporter/jnllafelflonllnhccgofcakopbpjahf">Try it</a> · <a href="https://github.com/nuncaeslupus/ai-chat-exporter#readme">Watch the demo</a></b></p>
 </td>
 </tr>
@@ -68,7 +68,7 @@ I build tools that make LLM agents do careful, measurable work, and the small ut
 <sub>DESKTOP APP</sub>
 <p>Desktop Markdown viewer for Linux, Windows and macOS (Tauri)</p>
 <p><a href="https://github.com/nuncaeslupus/nacho-viewer/stargazers"><img src="https://img.shields.io/github/stars/nuncaeslupus/nacho-viewer?label=stars" alt="Stars"></a></p>
-<p><a href="https://github.com/nuncaeslupus/nacho-viewer/actions/workflows/ci.yml"><img src="https://github.com/nuncaeslupus/nacho-viewer/actions/workflows/ci.yml/badge.svg" alt="CI"></a> <a href="https://scorecard.dev/viewer/?uri=github.com/nuncaeslupus/nacho-viewer"><img src="https://api.scorecard.dev/projects/github.com/nuncaeslupus/nacho-viewer/badge" alt="OpenSSF Scorecard"></a> <sub><b>220</b> tests</sub></p>
+<p><a href="https://github.com/nuncaeslupus/nacho-viewer/actions/workflows/ci.yml"><img src="https://github.com/nuncaeslupus/nacho-viewer/actions/workflows/ci.yml/badge.svg" alt="CI"></a> <a href="https://scorecard.dev/viewer/?uri=github.com/nuncaeslupus/nacho-viewer"><img src="https://api.scorecard.dev/projects/github.com/nuncaeslupus/nacho-viewer/badge" alt="OpenSSF Scorecard"></a> <sub><b>221</b> tests</sub></p>
 <p><b><a href="https://github.com/nuncaeslupus/nacho-viewer">Code</a> · <a href="https://nuncaeslupus.github.io/nacho-viewer/">Try it</a> · <a href="https://github.com/nuncaeslupus/nacho-viewer#readme">Watch the demo</a></b></p>
 </td>
 <td width="50%" valign="top">
