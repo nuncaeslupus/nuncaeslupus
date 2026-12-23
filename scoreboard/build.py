@@ -100,10 +100,15 @@ def card(entry: dict, tests: int, users: dict[str, str]) -> str:
     gh = f"https://github.com/{OWNER}/{r}"
     # Every repo keeps its logo here, so a redesign shows up without touching this one.
     logo = f"https://raw.githubusercontent.com/{OWNER}/{r}/HEAD/docs/logo.svg"
+    # GitHub's own badge shows each workflow's name ("ci" or "CI"); shields.io lets us fix the label.
+    ci = f"https://img.shields.io/github/actions/workflow/status/{OWNER}/{r}/ci.yml?branch=main&amp;label=CI&amp;logo=github"
+    # OpenSSF's CDN can keep a stale 404 for the plain project URL, which its own badge shows as
+    # "invalid repo path" (ossf/scorecard-webapp#1087). A query string avoids that cached entry.
+    score = urllib.parse.quote(f"https://api.scorecard.dev/projects/github.com/{OWNER}/{r}?source=profile", safe="")
     quality = [
-        badge(f"{gh}/actions/workflows/ci.yml/badge.svg", f"{gh}/actions/workflows/ci.yml", "CI"),
+        badge(ci, f"{gh}/actions/workflows/ci.yml", "CI"),
         badge(
-            f"https://api.scorecard.dev/projects/github.com/{OWNER}/{r}/badge",
+            f"https://img.shields.io/badge/dynamic/json?url={score}&amp;query=%24.score&amp;label=openssf%20scorecard&amp;color=blue",
             f"https://scorecard.dev/viewer/?uri=github.com/{OWNER}/{r}",
             "OpenSSF Scorecard",
         ),
@@ -135,7 +140,8 @@ def card(entry: dict, tests: int, users: dict[str, str]) -> str:
             f"<sub>{entry['kind'].upper()}</sub>",
             f"<p>{entry['what']}</p>",
             f"<p>{' '.join(usage)}</p>",
-            f"<p>{' '.join(quality)} <sub><b>{tests:,}</b> tests</sub></p>",
+            f"<p>{' '.join(quality)}</p>",
+            f"<p><sub><b>{tests:,}</b> tests</sub></p>",
             f"<p><b>{' · '.join(links)}</b></p>",
             "</td>",
         ]
