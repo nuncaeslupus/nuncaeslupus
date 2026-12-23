@@ -10,7 +10,7 @@ I build tools that make LLM agents do careful, measurable work, and the small ut
 <table>
 <tr>
 <td width="50%" valign="top">
-<h3><a href="https://github.com/nuncaeslupus/claude-arsenal"><img src="icons/claude-arsenal.svg" width="40" height="40" align="absmiddle" alt=""></a>&nbsp; <a href="https://github.com/nuncaeslupus/claude-arsenal">claude-arsenal</a></h3>
+<h3><a href="https://github.com/nuncaeslupus/claude-arsenal"><img src="https://raw.githubusercontent.com/nuncaeslupus/claude-arsenal/HEAD/docs/logo.svg" width="40" height="40" align="absmiddle" alt=""></a>&nbsp; <a href="https://github.com/nuncaeslupus/claude-arsenal">claude-arsenal</a></h3>
 <sub>CLAUDE CODE PLUGINS</sub>
 <p>Claude Code plugins: specs first, failing tests first, gated task queue</p>
 <p><a href="https://github.com/nuncaeslupus/claude-arsenal/stargazers"><img src="https://img.shields.io/github/stars/nuncaeslupus/claude-arsenal?label=stars" alt="Stars"></a></p>
@@ -18,7 +18,7 @@ I build tools that make LLM agents do careful, measurable work, and the small ut
 <p><b><a href="https://github.com/nuncaeslupus/claude-arsenal">Code</a> · <a href="https://github.com/nuncaeslupus/claude-arsenal#readme">Watch the demo</a></b></p>
 </td>
 <td width="50%" valign="top">
-<h3><a href="https://github.com/nuncaeslupus/integral-job-search"><img src="icons/integral-job-search.svg" width="40" height="40" align="absmiddle" alt=""></a>&nbsp; <a href="https://github.com/nuncaeslupus/integral-job-search">integral-job-search</a></h3>
+<h3><a href="https://github.com/nuncaeslupus/integral-job-search"><img src="https://raw.githubusercontent.com/nuncaeslupus/integral-job-search/HEAD/docs/logo.svg" width="40" height="40" align="absmiddle" alt=""></a>&nbsp; <a href="https://github.com/nuncaeslupus/integral-job-search">integral-job-search</a></h3>
 <sub>CLAUDE CODE SKILL</sub>
 <p>Candidate-centred job search run as a conversation in Claude Code</p>
 <p><a href="https://github.com/nuncaeslupus/integral-job-search/stargazers"><img src="https://img.shields.io/github/stars/nuncaeslupus/integral-job-search?label=stars" alt="Stars"></a></p>
@@ -28,7 +28,7 @@ I build tools that make LLM agents do careful, measurable work, and the small ut
 </tr>
 <tr>
 <td width="50%" valign="top">
-<h3><a href="https://github.com/nuncaeslupus/drawspec"><img src="icons/drawspec.svg" width="40" height="40" align="absmiddle" alt=""></a>&nbsp; <a href="https://github.com/nuncaeslupus/drawspec">drawspec</a></h3>
+<h3><a href="https://github.com/nuncaeslupus/drawspec"><img src="https://raw.githubusercontent.com/nuncaeslupus/drawspec/HEAD/docs/logo.svg" width="40" height="40" align="absmiddle" alt=""></a>&nbsp; <a href="https://github.com/nuncaeslupus/drawspec">drawspec</a></h3>
 <sub>MCP SERVER · PYTHON LIBRARY</sub>
 <p>JSON spec with no coordinates to clean SVG diagrams, so an LLM can draw</p>
 <p><a href="https://pypi.org/project/drawspec/"><img src="https://img.shields.io/pypi/dm/drawspec?label=PyPI" alt="PyPI downloads"></a> <a href="https://github.com/nuncaeslupus/drawspec/stargazers"><img src="https://img.shields.io/github/stars/nuncaeslupus/drawspec?label=stars" alt="Stars"></a></p>
@@ -36,7 +36,7 @@ I build tools that make LLM agents do careful, measurable work, and the small ut
 <p><b><a href="https://github.com/nuncaeslupus/drawspec">Code</a> · <a href="https://nuncaeslupus.github.io/drawspec/docs/playground/">Try it</a> · <a href="https://github.com/nuncaeslupus/drawspec#readme">Watch the demo</a></b></p>
 </td>
 <td width="50%" valign="top">
-<h3><a href="https://github.com/nuncaeslupus/reelspec"><img src="icons/reelspec.svg" width="40" height="40" align="absmiddle" alt=""></a>&nbsp; <a href="https://github.com/nuncaeslupus/reelspec">reelspec</a></h3>
+<h3><a href="https://github.com/nuncaeslupus/reelspec"><img src="https://raw.githubusercontent.com/nuncaeslupus/reelspec/HEAD/docs/logo.svg" width="40" height="40" align="absmiddle" alt=""></a>&nbsp; <a href="https://github.com/nuncaeslupus/reelspec">reelspec</a></h3>
 <sub>PYTHON CLI · GITHUB ACTION</sub>
 <p>Promo videos from a JSON storyboard, written by an AI agent and rendered in CI</p>
 <p><a href="https://github.com/nuncaeslupus/reelspec/stargazers"><img src="https://img.shields.io/github/stars/nuncaeslupus/reelspec?label=stars" alt="Stars"></a></p>
@@ -46,7 +46,7 @@ I build tools that make LLM agents do careful, measurable work, and the small ut
 </tr>
 <tr>
 <td width="50%" valign="top">
-<h3><a href="https://github.com/nuncaeslupus/doc-control"><img src="icons/doc-control.svg" width="40" height="40" align="absmiddle" alt=""></a>&nbsp; <a href="https://github.com/nuncaeslupus/doc-control">doc-control</a></h3>
+<h3><a href="https://github.com/nuncaeslupus/doc-control"><img src="https://raw.githubusercontent.com/nuncaeslupus/doc-control/HEAD/docs/logo.svg" width="40" height="40" align="absmiddle" alt=""></a>&nbsp; <a href="https://github.com/nuncaeslupus/doc-control">doc-control</a></h3>
 <sub>MCP SERVER · PYTHON LIBRARY</sub>
 <p>Lets AI agents edit Word files; every change is a tracked change</p>
 <p><a href="https://pypi.org/project/doc-control/"><img src="https://img.shields.io/pypi/dm/doc-control?label=PyPI" alt="PyPI downloads"></a> <a href="https://github.com/nuncaeslupus/doc-control/stargazers"><img src="https://img.shields.io/github/stars/nuncaeslupus/doc-control?label=stars" alt="Stars"></a></p>
@@ -54,7 +54,7 @@ I build tools that make LLM agents do careful, measurable work, and the small ut
 <p><b><a href="https://github.com/nuncaeslupus/doc-control">Code</a> · <a href="https://github.com/nuncaeslupus/doc-control#readme">Watch the demo</a></b></p>
 </td>
 <td width="50%" valign="top">
-<h3><a href="https://github.com/nuncaeslupus/ai-chat-exporter"><img src="icons/ai-chat-exporter.png" width="40" height="40" align="absmiddle" alt=""></a>&nbsp; <a href="https://github.com/nuncaeslupus/ai-chat-exporter">ai-chat-exporter</a></h3>
+<h3><a href="https://github.com/nuncaeslupus/ai-chat-exporter"><img src="https://raw.githubusercontent.com/nuncaeslupus/ai-chat-exporter/HEAD/docs/logo.svg" width="40" height="40" align="absmiddle" alt=""></a>&nbsp; <a href="https://github.com/nuncaeslupus/ai-chat-exporter">ai-chat-exporter</a></h3>
 <sub>CHROME & FIREFOX EXTENSION</sub>
 <p>Browser extension: export ChatGPT, Claude and Gemini chats to PDF, MD, DOCX</p>
 <p><a href="https://chromewebstore.google.com/detail/jnllafelflonllnhccgofcakopbpjahf"><img src="https://img.shields.io/badge/Chrome-368%20users-4285F4?logo=googlechrome" alt="Chrome: 368 users"></a> <a href="https://addons.mozilla.org/firefox/addon/ai-chat-exporter-and-printer/"><img src="https://img.shields.io/badge/Firefox-135%20users-FF7139?logo=firefoxbrowser" alt="Firefox: 135 users"></a> <a href="https://github.com/nuncaeslupus/ai-chat-exporter/stargazers"><img src="https://img.shields.io/github/stars/nuncaeslupus/ai-chat-exporter?label=stars" alt="Stars"></a></p>
@@ -64,7 +64,7 @@ I build tools that make LLM agents do careful, measurable work, and the small ut
 </tr>
 <tr>
 <td width="50%" valign="top">
-<h3><a href="https://github.com/nuncaeslupus/nacho-viewer"><img src="icons/nacho-viewer.svg" width="40" height="40" align="absmiddle" alt=""></a>&nbsp; <a href="https://github.com/nuncaeslupus/nacho-viewer">nacho-viewer</a></h3>
+<h3><a href="https://github.com/nuncaeslupus/nacho-viewer"><img src="https://raw.githubusercontent.com/nuncaeslupus/nacho-viewer/HEAD/docs/logo.svg" width="40" height="40" align="absmiddle" alt=""></a>&nbsp; <a href="https://github.com/nuncaeslupus/nacho-viewer">nacho-viewer</a></h3>
 <sub>DESKTOP APP</sub>
 <p>Desktop Markdown viewer for Linux, Windows and macOS (Tauri)</p>
 <p><a href="https://github.com/nuncaeslupus/nacho-viewer/stargazers"><img src="https://img.shields.io/github/stars/nuncaeslupus/nacho-viewer?label=stars" alt="Stars"></a></p>
@@ -72,7 +72,7 @@ I build tools that make LLM agents do careful, measurable work, and the small ut
 <p><b><a href="https://github.com/nuncaeslupus/nacho-viewer">Code</a> · <a href="https://nuncaeslupus.github.io/nacho-viewer/">Try it</a> · <a href="https://github.com/nuncaeslupus/nacho-viewer#readme">Watch the demo</a></b></p>
 </td>
 <td width="50%" valign="top">
-<h3><a href="https://github.com/nuncaeslupus/research-buddy"><img src="icons/research-buddy.png" width="40" height="40" align="absmiddle" alt=""></a>&nbsp; <a href="https://github.com/nuncaeslupus/research-buddy">research-buddy</a></h3>
+<h3><a href="https://github.com/nuncaeslupus/research-buddy"><img src="https://raw.githubusercontent.com/nuncaeslupus/research-buddy/HEAD/docs/logo.svg" width="40" height="40" align="absmiddle" alt=""></a>&nbsp; <a href="https://github.com/nuncaeslupus/research-buddy">research-buddy</a></h3>
 <sub>PYTHON CLI</sub>
 <p>Versioned Markdown research documents built into a single-file HTML site</p>
 <p><a href="https://pypi.org/project/research-buddy/"><img src="https://img.shields.io/pypi/dm/research-buddy?label=PyPI" alt="PyPI downloads"></a> <a href="https://github.com/nuncaeslupus/research-buddy/stargazers"><img src="https://img.shields.io/github/stars/nuncaeslupus/research-buddy?label=stars" alt="Stars"></a></p>
@@ -82,7 +82,7 @@ I build tools that make LLM agents do careful, measurable work, and the small ut
 </tr>
 <tr>
 <td width="50%" valign="top">
-<h3><a href="https://github.com/nuncaeslupus/literary-critic"><img src="icons/literary-critic.svg" width="40" height="40" align="absmiddle" alt=""></a>&nbsp; <a href="https://github.com/nuncaeslupus/literary-critic">literary-critic</a></h3>
+<h3><a href="https://github.com/nuncaeslupus/literary-critic"><img src="https://raw.githubusercontent.com/nuncaeslupus/literary-critic/HEAD/docs/logo.svg" width="40" height="40" align="absmiddle" alt=""></a>&nbsp; <a href="https://github.com/nuncaeslupus/literary-critic">literary-critic</a></h3>
 <sub>CLAUDE CODE SKILL</sub>
 <p>An LLM reads a whole novel manuscript and advises like a professional editor</p>
 <p><a href="https://github.com/nuncaeslupus/literary-critic/stargazers"><img src="https://img.shields.io/github/stars/nuncaeslupus/literary-critic?label=stars" alt="Stars"></a></p>
@@ -90,7 +90,7 @@ I build tools that make LLM agents do careful, measurable work, and the small ut
 <p><b><a href="https://github.com/nuncaeslupus/literary-critic">Code</a> · <a href="https://github.com/nuncaeslupus/literary-critic#readme">Watch the demo</a></b></p>
 </td>
 <td width="50%" valign="top">
-<h3><a href="https://github.com/nuncaeslupus/image-to-svg"><img src="icons/image-to-svg.svg" width="40" height="40" align="absmiddle" alt=""></a>&nbsp; <a href="https://github.com/nuncaeslupus/image-to-svg">image-to-svg</a></h3>
+<h3><a href="https://github.com/nuncaeslupus/image-to-svg"><img src="https://raw.githubusercontent.com/nuncaeslupus/image-to-svg/HEAD/docs/logo.svg" width="40" height="40" align="absmiddle" alt=""></a>&nbsp; <a href="https://github.com/nuncaeslupus/image-to-svg">image-to-svg</a></h3>
 <sub>WEB APP</sub>
 <p>Raster-to-SVG converter in the browser; nothing is uploaded</p>
 <p><a href="https://github.com/nuncaeslupus/image-to-svg/stargazers"><img src="https://img.shields.io/github/stars/nuncaeslupus/image-to-svg?label=stars" alt="Stars"></a></p>
@@ -100,7 +100,7 @@ I build tools that make LLM agents do careful, measurable work, and the small ut
 </tr>
 <tr>
 <td width="50%" valign="top">
-<h3><a href="https://github.com/nuncaeslupus/comparador-luz-gas"><img src="icons/comparador-luz-gas.svg" width="40" height="40" align="absmiddle" alt=""></a>&nbsp; <a href="https://github.com/nuncaeslupus/comparador-luz-gas">comparador-luz-gas</a></h3>
+<h3><a href="https://github.com/nuncaeslupus/comparador-luz-gas"><img src="https://raw.githubusercontent.com/nuncaeslupus/comparador-luz-gas/HEAD/docs/logo.svg" width="40" height="40" align="absmiddle" alt=""></a>&nbsp; <a href="https://github.com/nuncaeslupus/comparador-luz-gas">comparador-luz-gas</a></h3>
 <sub>MCP SERVER</sub>
 <p>MCP server for Spain's CNMC energy-offer comparator</p>
 <p><a href="https://pypi.org/project/comparador-luz-gas/"><img src="https://img.shields.io/pypi/dm/comparador-luz-gas?label=PyPI" alt="PyPI downloads"></a> <a href="https://github.com/nuncaeslupus/comparador-luz-gas/stargazers"><img src="https://img.shields.io/github/stars/nuncaeslupus/comparador-luz-gas?label=stars" alt="Stars"></a></p>

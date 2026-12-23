@@ -98,6 +98,8 @@ def static_badge(label: str, value: str, color: str, link: str, logo: str = "") 
 def card(entry: dict, tests: int, users: dict[str, str]) -> str:
     r = entry["repo"]
     gh = f"https://github.com/{OWNER}/{r}"
+    # Every repo keeps its logo here, so a redesign shows up without touching this one.
+    logo = f"https://raw.githubusercontent.com/{OWNER}/{r}/HEAD/docs/logo.svg"
     quality = [
         badge(f"{gh}/actions/workflows/ci.yml/badge.svg", f"{gh}/actions/workflows/ci.yml", "CI"),
         badge(
@@ -128,7 +130,7 @@ def card(entry: dict, tests: int, users: dict[str, str]) -> str:
     return "\n".join(
         [
             '<td width="50%" valign="top">',
-            f'<h3><a href="{gh}"><img src="{entry["icon"]}" width="40" height="40" align="absmiddle" alt=""></a>&nbsp; '
+            f'<h3><a href="{gh}"><img src="{logo}" width="40" height="40" align="absmiddle" alt=""></a>&nbsp; '
             f'<a href="{gh}">{r}</a></h3>',
             f"<sub>{entry['kind'].upper()}</sub>",
             f"<p>{entry['what']}</p>",
