@@ -3,9 +3,13 @@
 
 The repo list is read from GitHub on each run (public, not forks, not archived, not the
 profile repo itself), so a new public repo shows up by itself. scoreboard/repos.json sets
-the order and adds what GitHub does not know (pypi, chrome, amo, stats, gif); a repo that
-is not in it is listed after those, with its GitHub description. If the listing fails,
-repos.json alone is used.
+the order and adds what GitHub does not know (pypi, chrome, amo, stats); a repo that is not
+in it is listed after those, with its GitHub description. If the listing fails, repos.json
+alone is used.
+
+The demo is the first GIF or WebP in each repo's README. The text of a repo in repos.json is
+the sentence that opens its README, unless "what" there replaces it (for a README that is
+not in English).
 
 One overview page plus one page per repo, published on gh-pages under /stats/. Each source
 is read from its own platform and never mixed with another:
@@ -38,6 +42,9 @@ import urllib.request
 
 OWNER = "nuncaeslupus"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scoreboard"))
+import readme  # noqa: E402
+
 UA = "stats-page (+https://github.com/nuncaeslupus/nuncaeslupus)"
 
 
@@ -486,16 +493,11 @@ def repo_page(e, s, today):
             f'<a href="{e["stats"]}"><b>Full download stats (all platforms)</b></a>'
         )
     body = []
-    if e.get("gif"):
-        # true: demo.yml's GIF on the `demo` branch; a string: that path on the default branch.
-        path = e["gif"] if isinstance(e["gif"], str) else None
-        gif = f"https://raw.githubusercontent.com/{OWNER}/{r}/" + (
-            f"HEAD/{path}" if path else "demo/demo.gif"
-        )
+    if e.get("video"):
         body.append(
             card(
                 "Demo",
-                f'<img src="{gif}" alt="{esc(r)} demo, re-recorded on each release" '
+                f'<img src="{esc(e["video"])}" alt="{esc(r)} demo" '
                 'style="width:100%;border-radius:8px" loading="lazy">',
                 True,
             )
@@ -851,6 +853,19 @@ def all_entries(listed, curated):
     ]
 
 
+def add_readme(entry, curated, description):
+    """Fill in the entry's text and video from its README."""
+    r = entry["repo"]
+    try:
+        text = fetch(f"https://raw.githubusercontent.com/{OWNER}/{r}/HEAD/README.md", raw=True)
+    except (OSError, ValueError) as err:
+        log(f"{r}: README not read: {err}")
+        text = ""
+    entry["video"] = readme.video(text, r)
+    if curated:
+        entry["what"] = entry.get("what") or readme.sentence(text) or description
+
+
 def main(out):
     with open(os.path.join(ROOT, "scoreboard", "repos.json")) as f:
         curated = json.load(f)
@@ -860,6 +875,10 @@ def main(out):
         log(f"repo listing failed, using repos.json only: {err}")
         listed = None
     entries = all_entries(listed, curated)
+    known = {e["repo"] for e in curated}
+    descriptions = {r["repo"]: r["what"] for r in listed or []}
+    for e in entries:
+        add_readme(e, e["repo"] in known, descriptions.get(e["repo"], ""))
     today = datetime.datetime.now(datetime.UTC).date().isoformat()
     os.makedirs(out, exist_ok=True)
     stats = {}
