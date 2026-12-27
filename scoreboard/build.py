@@ -2,6 +2,8 @@
 
 Clones each public repo listed in repos.json (shallow), counts its test
 functions, and writes project cards between the scoreboard markers.
+Each card's text is the sentence that opens the repo's README; "what" in
+repos.json replaces it (for a README that is not in English).
 Every other column is a live badge rendered by a third party (GitHub
 Actions, OpenSSF Scorecard, OpenSSF Best Practices, PyPI, browser stores),
 so the numbers are not self-reported. Browser-store user counts come from
@@ -15,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import html
 import io
 import json
 import re
@@ -23,6 +26,8 @@ import tempfile
 import urllib.parse
 import urllib.request
 from pathlib import Path
+
+import readme
 
 OWNER = "nuncaeslupus"
 ROOT = Path(__file__).resolve().parent.parent
@@ -130,7 +135,7 @@ def card(entry: dict, tests: int, users: dict[str, str]) -> str:
     links = [f'<a href="{gh}">Code</a>']
     if "demo" in entry:
         links.append(f'<a href="{entry["demo"]}">Try it</a>')
-    if entry.get("gif"):
+    if entry["video"]:
         links.append(f'<a href="{gh}#readme">Watch the demo</a>')
     return "\n".join(
         [
@@ -138,7 +143,7 @@ def card(entry: dict, tests: int, users: dict[str, str]) -> str:
             f'<h3><a href="{gh}"><img src="{logo}" width="40" height="40" align="absmiddle" alt=""></a>&nbsp; '
             f'<a href="{gh}">{r}</a></h3>',
             f"<sub>{entry['kind'].upper()}</sub>",
-            f"<p>{entry['what']}</p>",
+            f"<p>{html.escape(entry['what'], quote=False)}</p>",
             f"<p>{' '.join(usage)}</p>",
             f"<p>{' '.join(quality)}</p>",
             f"<p><sub><b>{tests:,}</b> tests</sub></p>",
@@ -185,6 +190,11 @@ def main() -> None:
         for e in entries:
             src = args.src / e["repo"] if args.src else clone(e["repo"], Path(tmp))
             counts[e["repo"]] = count_tests(src)
+            about = (src / "README.md").read_text(encoding="utf-8")
+            e["what"] = e.get("what") or readme.sentence(about)
+            e["video"] = readme.video(about, e["repo"])
+            if not e["what"]:
+                raise SystemExit(f"{e['repo']}: its README has no bold opening sentence; add one, or set \"what\"")
     text = README.read_text(encoding="utf-8")
     users = {e["repo"]: store_users(e["repo"]) for e in entries if "chrome" in e or "amo" in e}
     block = render(entries, counts, users)
