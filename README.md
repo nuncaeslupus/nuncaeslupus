@@ -4,7 +4,7 @@ I build tools that make LLM agents do careful, measurable work, and the small ut
 
 <!-- scoreboard:start -->
 
-<p><b>11 public projects · 14,671 tests · CI and CodeQL on every push · all 11 at OpenSSF Best Practices “passing”</b><br>
+<p><b>11 public projects · 14,720 tests · CI and CodeQL on every push · all 11 at OpenSSF Best Practices “passing”</b><br>
 <sub>Badges are rendered live by GitHub, OpenSSF, PyPI and shields.io, not by me. Usage over time: <a href="https://nuncaeslupus.github.io/nuncaeslupus/stats/">stats page</a>.</sub></p>
 
 <table>
@@ -35,7 +35,7 @@ I build tools that make LLM agents do careful, measurable work, and the small ut
 <p>Diagrams from a JSON description — no coordinates, so nothing to misplace.</p>
 <p><a href="https://pypi.org/project/drawspec/"><img src="https://img.shields.io/pypi/dm/drawspec?label=PyPI" alt="PyPI downloads"></a> <a href="https://github.com/nuncaeslupus/drawspec/stargazers"><img src="https://img.shields.io/github/stars/nuncaeslupus/drawspec?label=stars" alt="Stars"></a></p>
 <p><a href="https://github.com/nuncaeslupus/drawspec/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/nuncaeslupus/drawspec/ci.yml?branch=main&amp;label=CI&amp;logo=github" alt="CI"></a> <a href="https://scorecard.dev/viewer/?uri=github.com/nuncaeslupus/drawspec"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.scorecard.dev%2Fprojects%2Fgithub.com%2Fnuncaeslupus%2Fdrawspec%3Fsource%3Dprofile&amp;query=%24.score&amp;label=openssf%20scorecard&amp;color=blue" alt="OpenSSF Scorecard"></a> <a href="https://github.com/nuncaeslupus/drawspec/actions/workflows/mutation.yml"><img src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/nuncaeslupus/drawspec/badges/mutation.json" alt="Mutation score"></a></p>
-<p><sub><b>2,861</b> tests</sub></p>
+<p><sub><b>2,910</b> tests</sub></p>
 <p><b><a href="https://github.com/nuncaeslupus/drawspec">Code</a> · <a href="https://nuncaeslupus.github.io/drawspec/docs/playground/">Try it</a> · <a href="https://github.com/nuncaeslupus/drawspec#readme">Watch the demo</a></b></p>
 </td>
 <td width="50%" valign="top">
