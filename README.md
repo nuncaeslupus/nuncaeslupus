@@ -4,7 +4,7 @@ I build tools that make LLM agents do careful, measurable work, and the small ut
 
 <!-- scoreboard:start -->
 
-<p><b>12 public projects · 14,997 tests · CI and CodeQL on every push · 11 of 12 at OpenSSF Best Practices “passing”</b><br>
+<p><b>12 public projects · 14,998 tests · CI and CodeQL on every push · all 12 at OpenSSF Best Practices “passing”</b><br>
 <sub>Badges are rendered live by GitHub, OpenSSF, PyPI and shields.io, not by me. Usage over time: <a href="https://nuncaeslupus.github.io/nuncaeslupus/stats/">stats page</a>.</sub></p>
 
 <table>
@@ -62,7 +62,7 @@ I build tools that make LLM agents do careful, measurable work, and the small ut
 <h3><a href="https://github.com/nuncaeslupus/ai-chat-exporter"><img src="https://raw.githubusercontent.com/nuncaeslupus/ai-chat-exporter/HEAD/docs/logo.svg" width="40" height="40" align="absmiddle" alt=""></a>&nbsp; <a href="https://github.com/nuncaeslupus/ai-chat-exporter">ai-chat-exporter</a></h3>
 <sub>CHROME & FIREFOX EXTENSION</sub>
 <p>Export or print your ChatGPT, Claude, Gemini, DeepSeek and Grok conversations as Markdown, PDF, HTML, Word, plain text or JSON.</p>
-<p><a href="https://chromewebstore.google.com/detail/jnllafelflonllnhccgofcakopbpjahf"><img src="https://img.shields.io/badge/Chrome-359%20users-4285F4?logo=googlechrome" alt="Chrome: 359 users"></a> <a href="https://addons.mozilla.org/firefox/addon/ai-chat-exporter-and-printer/"><img src="https://img.shields.io/badge/Firefox-122%20users-FF7139?logo=firefoxbrowser" alt="Firefox: 122 users"></a> <a href="https://github.com/nuncaeslupus/ai-chat-exporter/stargazers"><img src="https://img.shields.io/github/stars/nuncaeslupus/ai-chat-exporter?label=stars" alt="Stars"></a></p>
+<p><a href="https://chromewebstore.google.com/detail/jnllafelflonllnhccgofcakopbpjahf"><img src="https://img.shields.io/badge/Chrome-359%20users-4285F4?logo=googlechrome" alt="Chrome: 359 users"></a> <a href="https://addons.mozilla.org/firefox/addon/ai-chat-exporter-and-printer/"><img src="https://img.shields.io/badge/Firefox-120%20users-FF7139?logo=firefoxbrowser" alt="Firefox: 120 users"></a> <a href="https://github.com/nuncaeslupus/ai-chat-exporter/stargazers"><img src="https://img.shields.io/github/stars/nuncaeslupus/ai-chat-exporter?label=stars" alt="Stars"></a></p>
 <p><a href="https://github.com/nuncaeslupus/ai-chat-exporter/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/nuncaeslupus/ai-chat-exporter/ci.yml?branch=main&amp;label=CI&amp;logo=github" alt="CI"></a> <a href="https://scorecard.dev/viewer/?uri=github.com/nuncaeslupus/ai-chat-exporter"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.scorecard.dev%2Fprojects%2Fgithub.com%2Fnuncaeslupus%2Fai-chat-exporter%3Fsource%3Dprofile&amp;query=%24.score&amp;label=openssf%20scorecard&amp;color=blue" alt="OpenSSF Scorecard"></a></p>
 <p><sub><b>1,494</b> tests</sub></p>
 <p><b><a href="https://github.com/nuncaeslupus/ai-chat-exporter">Code</a> · <a href="https://chromewebstore.google.com/detail/ai-chat-exporter/jnllafelflonllnhccgofcakopbpjahf">Try it</a> · <a href="https://github.com/nuncaeslupus/ai-chat-exporter#readme">Watch the demo</a></b></p>
@@ -73,9 +73,9 @@ I build tools that make LLM agents do careful, measurable work, and the small ut
 <h3><a href="https://github.com/nuncaeslupus/roomtalk"><img src="https://raw.githubusercontent.com/nuncaeslupus/roomtalk/HEAD/docs/logo.svg" width="40" height="40" align="absmiddle" alt=""></a>&nbsp; <a href="https://github.com/nuncaeslupus/roomtalk">roomtalk</a></h3>
 <sub>CHROME EXTENSION</sub>
 <p>Ask once, and let your AI chatbots compare, discuss or research it together, without copying and pasting between tabs.</p>
-<p><a href="https://github.com/nuncaeslupus/roomtalk/stargazers"><img src="https://img.shields.io/github/stars/nuncaeslupus/roomtalk?label=stars" alt="Stars"></a></p>
+<p><a href="https://chromewebstore.google.com/detail/ahmhfleehdofmhcfgpbglkonoikmmojn"><img src="https://img.shields.io/badge/Chrome-1%20user-4285F4?logo=googlechrome" alt="Chrome: 1 user"></a> <a href="https://github.com/nuncaeslupus/roomtalk/stargazers"><img src="https://img.shields.io/github/stars/nuncaeslupus/roomtalk?label=stars" alt="Stars"></a></p>
 <p><a href="https://github.com/nuncaeslupus/roomtalk/actions/workflows/check.yml"><img src="https://img.shields.io/github/actions/workflow/status/nuncaeslupus/roomtalk/check.yml?branch=main&amp;label=CI&amp;logo=github" alt="CI"></a> <a href="https://scorecard.dev/viewer/?uri=github.com/nuncaeslupus/roomtalk"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.scorecard.dev%2Fprojects%2Fgithub.com%2Fnuncaeslupus%2Froomtalk%3Fsource%3Dprofile&amp;query=%24.score&amp;label=openssf%20scorecard&amp;color=blue" alt="OpenSSF Scorecard"></a></p>
-<p><sub><b>249</b> tests</sub></p>
+<p><sub><b>250</b> tests</sub></p>
 <p><b><a href="https://github.com/nuncaeslupus/roomtalk">Code</a> · <a href="https://chromewebstore.google.com/detail/roomtalk/ahmhfleehdofmhcfgpbglkonoikmmojn">Try it</a> · <a href="https://github.com/nuncaeslupus/roomtalk#readme">Watch the demo</a></b></p>
 </td>
 <td width="50%" valign="top">
