@@ -101,6 +101,11 @@ def static_badge(label: str, value: str, color: str, link: str, logo: str = "") 
     return badge(img, link, f"{label}: {value}")
 
 
+def people(count: str) -> str:
+    n = int(count)
+    return f"{n:,} user{'' if n == 1 else 's'}"
+
+
 def card(entry: dict, tests: int, users: dict[str, str]) -> str:
     r = entry["repo"]
     gh = f"https://github.com/{OWNER}/{r}"
@@ -129,10 +134,10 @@ def card(entry: dict, tests: int, users: dict[str, str]) -> str:
         usage.append(badge(f"https://img.shields.io/pypi/dm/{p}?label=PyPI", f"https://pypi.org/project/{p}/", "PyPI downloads"))
     if "chrome" in entry and "chrome_users" in users:
         link = f"https://chromewebstore.google.com/detail/{entry['chrome']}"
-        usage.append(static_badge("Chrome", f"{int(users['chrome_users']):,} users", "4285F4", link, "googlechrome"))
+        usage.append(static_badge("Chrome", people(users['chrome_users']), "4285F4", link, "googlechrome"))
     if "amo" in entry and "amo_users" in users:
         link = f"https://addons.mozilla.org/firefox/addon/{entry['amo']}/"
-        usage.append(static_badge("Firefox", f"{int(users['amo_users']):,} users", "FF7139", link, "firefoxbrowser"))
+        usage.append(static_badge("Firefox", people(users['amo_users']), "FF7139", link, "firefoxbrowser"))
     usage.append(badge(f"https://img.shields.io/github/stars/{OWNER}/{r}?label=stars", f"{gh}/stargazers", "Stars"))
     links = [f'<a href="{gh}">Code</a>']
     if "demo" in entry:
