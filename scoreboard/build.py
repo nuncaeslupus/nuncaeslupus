@@ -4,6 +4,7 @@ Clones each public repo listed in repos.json (shallow), counts its test
 functions, and writes project cards between the scoreboard markers.
 Each card's text is the sentence that opens the repo's README; "what" in
 repos.json replaces it (for a README that is not in English).
+The CI badge reads ci.yml; "ci" in repos.json names another workflow file.
 Every other column is a live badge rendered by a third party (GitHub
 Actions, OpenSSF Scorecard, OpenSSF Best Practices, PyPI, browser stores),
 so the numbers are not self-reported. Browser-store user counts come from
@@ -106,12 +107,13 @@ def card(entry: dict, tests: int, users: dict[str, str]) -> str:
     # Every repo keeps its logo here, so a redesign shows up without touching this one.
     logo = f"https://raw.githubusercontent.com/{OWNER}/{r}/HEAD/docs/logo.svg"
     # GitHub's own badge shows each workflow's name ("ci" or "CI"); shields.io lets us fix the label.
-    ci = f"https://img.shields.io/github/actions/workflow/status/{OWNER}/{r}/ci.yml?branch=main&amp;label=CI&amp;logo=github"
+    workflow = entry.get("ci", "ci.yml")
+    ci = f"https://img.shields.io/github/actions/workflow/status/{OWNER}/{r}/{workflow}?branch=main&amp;label=CI&amp;logo=github"
     # OpenSSF's CDN can keep a stale 404 for the plain project URL, which its own badge shows as
     # "invalid repo path" (ossf/scorecard-webapp#1087). A query string avoids that cached entry.
     score = urllib.parse.quote(f"https://api.scorecard.dev/projects/github.com/{OWNER}/{r}?source=profile", safe="")
     quality = [
-        badge(ci, f"{gh}/actions/workflows/ci.yml", "CI"),
+        badge(ci, f"{gh}/actions/workflows/{workflow}", "CI"),
         badge(
             f"https://img.shields.io/badge/dynamic/json?url={score}&amp;query=%24.score&amp;label=openssf%20scorecard&amp;color=blue",
             f"https://scorecard.dev/viewer/?uri=github.com/{OWNER}/{r}",

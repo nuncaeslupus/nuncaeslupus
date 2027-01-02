@@ -5,6 +5,7 @@
   {"repo": "reelspec", "bp": 18483, "kind": "Python CLI · GitHub Action"},
   {"repo": "doc-control", "bp": 18049, "pypi": "doc-control", "kind": "MCP server · Python library"},
   {"repo": "ai-chat-exporter", "bp": 18046, "chrome": "jnllafelflonllnhccgofcakopbpjahf", "amo": "ai-chat-exporter-and-printer", "demo": "https://chromewebstore.google.com/detail/ai-chat-exporter/jnllafelflonllnhccgofcakopbpjahf", "kind": "Chrome & Firefox extension"},
+  {"repo": "roomtalk", "ci": "check.yml", "chrome": "ahmhfleehdofmhcfgpbglkonoikmmojn", "demo": "https://chromewebstore.google.com/detail/roomtalk/ahmhfleehdofmhcfgpbglkonoikmmojn", "stats": "https://nuncaeslupus.github.io/roomtalk/stats/", "kind": "Chrome extension"},
   {"repo": "nacho-viewer", "bp": 18047, "demo": "https://nuncaeslupus.github.io/nacho-viewer/", "stats": "https://nuncaeslupus.github.io/nacho-viewer/stats/", "kind": "Desktop app"},
   {"repo": "research-buddy", "bp": 18045, "pypi": "research-buddy", "mutation": "[![mutation](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/nuncaeslupus/research-buddy/badges/mutation.json)](https://github.com/nuncaeslupus/research-buddy/actions/workflows/mutation.yml)", "kind": "Python CLI"},
   {"repo": "literary-critic", "bp": 18050, "kind": "Claude Code skill"},
